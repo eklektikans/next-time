@@ -121,7 +121,7 @@ function host(){const sig=JSON.stringify([st,teams,code,qs.length,impNote]);if(s
  h+=teams.map(t=>`<div class="row"><span class="nm">${esc(t.name)}</span><span class="an">${st.ph!=="lobby"&&t.a[st.qi]!==undefined?L[t.a[st.qi]]:"-"}</span><span class="sc">${pts(t)}</span></div>`).join("");
  if(st.ph==="lobby")h+=`<label class="note" for="tqv">Vrijeme za odgovor (sekundi, 5 do 120)</label><input id="tqv" type="number" min="5" max="120" value="${hostTq}">`;
  h+=`<button class="p" data-a="main"${st.ph==="lobby"&&!teams.length?" disabled":""}>${{lobby:"Pokreni igru",live:"Otkrij rezultat",revealed:last?"Završi igru":"Sljedeće pitanje",end:"Nova igra"}[st.ph]}</button>`;
- if(st.ph!=="lobby")h+='<button data-a="reset">Resetuj kviz</button>';
+ h+='<button data-a="reset">Resetuj kviz</button><button data-a="newroom">Nova soba (novi kod)</button>';
  if(st.ph==="lobby")h+=`<div class="note">Uvoz pitanja (CSV: pitanje;A;B;C;D;tačno). Trenutno: ${qs.length} pitanja. ${esc(impNote)}</div><textarea id="csv" aria-label="CSV pitanja"></textarea><button data-a="imp">Uvezi pitanja</button>`;
  paint(h+'<div class="err" id="err"></div>',false)}
 const code4=()=>Array.from({length:4},()=>"ABCDEFGHJKMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*31)]).join("");
@@ -136,7 +136,7 @@ async function hostClick(e){const b=e.target.closest("[data-a]");if(!b)return;co
   if(a==="room"){let c,ok=false;for(let i=0;i<8&&!ok;i++){c=code4();ok=!(await get(ref(db,"rooms/"+c+"/host"))).exists()}
    await set(ref(db,"rooms/"+c+"/host"),uid);await seed(c,DEF.map(d=>({t:d[0],o:d[1]})),DEF.map(d=>d[2]));await set(ref(db,`rooms/${c}/state`),{ph:"lobby",qi:0,end:0});attach(c);return}
   if(a==="imp"){const r=parse($("csv").value);if(!r.out.length)return err("Nijedno pitanje nije prepoznato. Provjeri red: "+(r.bad[0]||"-")+" (format: pitanje;A;B;C;D;tačno).");impNote="Zadnji uvoz: "+r.out.length+" uvezeno"+(r.bad.length?", odbijeni redovi: "+r.bad.join(", "):"")+".";await seed(code,r.out,r.ks);lastSig="";render();return}
-  if(a==="reset"){if(!confirm("Resetovati kviz? Ekipe i bodovi će biti obrisani."))return;await remove(ref(db,`rooms/${code}/teams`));await set(S,{ph:"lobby",qi:0,end:0,res:null});return}if(a==="main"){
+  if(a==="newroom"){if(!confirm("Napraviti novu sobu s novim kodom? Stara soba ostaje po strani."))return;if(unsub)unsub();unsub=null;code=null;LS("nt-code","");history.replaceState(null,"",location.pathname+location.hash);st={ph:"lobby",qi:0,end:0,res:[]};teams=[];lastSig="";render();return}if(a==="reset"){if(!confirm("Resetovati kviz? Ekipe i bodovi će biti obrisani."))return;await remove(ref(db,`rooms/${code}/teams`));await set(S,{ph:"lobby",qi:0,end:0,res:null});return}if(a==="main"){
    if(st.ph==="lobby")await set(S,{ph:"live",qi:0,end:now()+hostTq*1000,tq:hostTq,res:null});
    else if(st.ph==="live")await set(S,{ph:"revealed",qi:st.qi,end:st.end,tq:st.tq||hostTq,res:[...res().slice(0,st.qi),keys[st.qi]]});
    else if(st.ph==="revealed")await set(S,st.qi>=qs.length-1?{ph:"end",qi:st.qi,end:0,res:res()}:{ph:"live",qi:st.qi+1,end:now()+(st.tq||hostTq)*1000,tq:st.tq||hostTq,res:res()});
