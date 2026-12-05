@@ -116,6 +116,7 @@ body.hst textarea{min-height:10em}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;min-width:15em}
 .lnk{background:transparent!important;border:0!important;color:var(--dim);text-align:left;min-height:0!important;padding:6px 0!important;text-decoration:underline}
 @media (max-width:900px){.hg{grid-template-columns:1fr}.sr{flex-wrap:wrap}}
+body.hst .home{background:var(--y);color:#000;border-radius:999px;padding:.18em .65em;text-transform:uppercase;letter-spacing:.02em;line-height:1.15}
 </style>
 </head>
 <body>
@@ -216,7 +217,7 @@ async function teamClick(e){const b=e.target.closest("button");if(!b)return;
 /* ---- publika ---- */
 function pub(){if(!code)return;
  if(closedRoom){paint(top("Publika",esc(code))+'<h2>Čekamo novu igru</h2><p class="sub">Voditelj priprema novu sobu. Ovaj ekran će se sam prebaciti.</p>',false);return}const key=st.ph+st.qi,anim=key!==lastKey;lastKey=key;const q=qs[Math.min(st.qi,qs.length-1)];
- let h=top({lobby:"Čekaonica",live:`Pitanje ${st.qi+1} od ${NQ()}`,revealed:`Rezultat pitanja ${st.qi+1}`,end:"Kraj kviza"}[st.ph],esc(code));
+ let h=top({lobby:"Standby",live:`Pitanje ${st.qi+1} od ${NQ()}`,revealed:`Rezultat pitanja ${st.qi+1}`,end:"Kraj kviza"}[st.ph],esc(code));
  if(st.ph==="lobby")h+=`<div class="fl" data-f="Pridruži se"></div><div class="chips">${teams.map(t=>`<div class="chip"><div class="fl m" data-f="${esc(t.name)}"></div></div>`).join("")}</div>`;
  else if(st.ph==="live"&&q)h+=`<div class="fl" data-f="${esc(q.t)}"></div><div class="opts">${optsHtml(q,()=>"")}</div><div class="cnt"><span>Odgovorilo ${teams.filter(t=>t.a[st.qi]!==undefined).length} od ${teams.length}</span><span id="sec"></span></div><div class="bar"><i id="bar"></i></div>`;
  else{const list=[...teams].sort((a,b)=>pts(b)-pts(a));
@@ -230,7 +231,7 @@ function host(){const ae=document.activeElement;if(ae&&ae.closest&&ae.closest("#
  if(anon)return paint(top("Voditelj")+`<h2>Prijava voditelja</h2><input id="em" type="email" placeholder="Email" aria-label="Email"><input id="pw" type="password" placeholder="Lozinka" aria-label="Lozinka"><button class="p" data-a="login">Prijavi se</button><div class="err" id="err"></div>`,false);
  if(!code)return paint(top("Voditelj")+`<h2>Nova igra</h2><p class="sub">Napravi sobu s novim kodom i zadnje spremljenim setom od ${(bankGet()||{Q:DEF}).Q.length} pitanja.</p><button class="p" data-a="room">Napravi igru</button><div class="err" id="err"></div>`,false);
  const q=qs[Math.min(st.qi,qs.length-1)],last=st.qi>=NQ()-1,live=(st.ph==="live"||st.ph==="revealed")&&q;
- const stTxt={lobby:"Čekaonica",live:"Pitanje je u toku",revealed:"Rezultat je otkriven",end:"Igra je završena"}[st.ph];
+ const stTxt={lobby:"Standby",live:"Pitanje je u toku",revealed:"Rezultat je otkriven",end:"Igra je završena"}[st.ph];
  let h=`<div class="hh"><button class="home" data-r="" aria-label="Početna stranica">Next time</button>${rlb()}<span class="onl ${online?"on":"off"}"><i></i>${online?"Online":"Offline"}</span><span class="hcode">Kod igre<b>${esc(code)}</b></span><span class="hcode">Ekipa<b>${teams.length}</b></span><span class="hstat">${st.auto&&st.sg==="proc"?"Obrada odgovora":st.auto&&st.sg==="intro"?"Najava novog pitanja":stTxt}${st.auto?" · Autoplay":""}</span></div><div class="hg"><div class="hl">`;
  if(live){h+=`<div class="chip"><div class="note" style="margin-bottom:6px">Pitanje ${st.qi+1} od ${NQ()}</div><h2>${esc(q.t)}</h2><div class="opts" style="margin-top:10px">${q.o.map((o,k)=>`<div class="opt ${k===keys[st.qi]?"ok":""}"><span class="k">${L[k]}</span>${esc(o)}${k===keys[st.qi]?' <small style="margin-left:auto">tačno</small>':""}</div>`).join("")}</div></div><div class="cnt"><span>Odgovorilo ${teams.filter(t=>t.a[st.qi]!==undefined).length} od ${teams.length}<b id="grs"></b></span><span id="sec"></span></div><div class="bar"><i id="bar"></i></div>`}
  if(qs.length&&st.ph!=="end"){const n=st.ph==="lobby"?0:st.qi+1,cur=st.ph==="lobby"?-1:st.qi;
