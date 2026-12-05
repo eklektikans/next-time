@@ -48,11 +48,12 @@ body:not(.pub) button.opt{background:#fff;color:#000}body:not(.pub) button.opt .
 .rev-bd{font:700 13px var(--flap);padding:2px 8px;border-radius:4px;flex:none;background:var(--tile2);color:var(--dim)}
 .rev-it.g .rev-bd{background:var(--g);color:var(--ink)}.rev-it.r .rev-bd{background:var(--r);color:var(--ink)}
 .rev-sub{font-size:13px;color:var(--dim);line-height:1.35}.rev-sub b{color:var(--ink);font-weight:600}
-#flash{position:fixed;inset:0;z-index:9;font-size:0;color:transparent;animation:burst 3.5s linear forwards}#flash.g{background:var(--g)}#flash.r{background:var(--r)}
+#flash{position:fixed;inset:0;z-index:9;font-size:0;color:transparent;animation:burst 3.5s linear forwards}#flash.big{display:flex;align-items:center;justify-content:center;text-align:center;padding:6vw;font:700 clamp(36px,12vw,90px)/1.1 var(--flap);color:#fff;animation:none;opacity:1}#flash.g{background:var(--g)}#flash.r{background:var(--r)}
 @keyframes burst{0%{clip-path:circle(0 at 50% 55%);opacity:0;animation-timing-function:ease-out}22%{clip-path:circle(150vmax at 50% 55%);opacity:1}65%{clip-path:circle(150vmax at 50% 55%);opacity:1;animation-timing-function:ease-in-out}100%{clip-path:circle(150vmax at 50% 55%);opacity:0}}
 @media (prefers-reduced-motion:reduce){#flash{animation-name:calm}@keyframes calm{0%,65%{opacity:1}100%{opacity:0}}}
 body.hst{font-size:14px}
 body.hst #app{max-width:1280px;padding:14px 20px;gap:12px;min-height:100vh}
+.rl{font:700 .8em var(--flap);text-transform:uppercase;letter-spacing:.08em;color:var(--ink);border:2px solid currentColor;border-radius:999px;padding:.1em .6em;white-space:nowrap}
 .hh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding-bottom:8px;border-bottom:1px solid var(--tile2)}
 .hh .home{font-size:18px}
 .onl{display:inline-flex;align-items:center;gap:6px;font:600 13px var(--ui);padding:4px 10px;border-radius:16px;background:var(--tile)}.onl i{width:8px;height:8px;border-radius:50%;background:var(--r)}.onl.on i{background:var(--g)}
@@ -64,7 +65,7 @@ body.hst #app{max-width:1280px;padding:14px 20px;gap:12px;min-height:100vh}
 body.hst h2{font:700 16px var(--ui);line-height:1.35}
 body.hst .chip{padding:10px 12px;font-size:14px}
 body.hst .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px!important}
-body.hst .opt{font-size:14px;min-height:40px;padding:8px 10px;gap:8px}
+body.hst .opt{font-size:14px;min-height:0;padding:6px 10px;gap:8px}
 body.hst .opt .k{font-size:15px;width:18px}
 body.hst .opt small{font-size:12px;color:var(--dim)}
 body.hst .cnt{font:600 14px var(--ui)}body.hst .bar{height:6px}
@@ -86,10 +87,10 @@ body.hst #app{max-width:none;padding:2vh 2.4vw;gap:2vh}
 .hstat{font-size:calc(var(--u)*1.1)}
 .hg{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:2vw}
 .hl,.hr{gap:16px}
-body.hst h2{font-size:calc(var(--u)*1.35)}
+body.hst h2{font-size:calc(var(--u)*1.15);line-height:1.3}
 body.hst .chip{padding:16px 18px;font-size:var(--u);border-radius:12px}
-body.hst .opts{gap:12px}body.hst .opt{font-size:calc(var(--u)*1.1);min-height:3.2em;padding:10px 14px}
-body.hst .opt .k{font-size:calc(var(--u)*1.15);width:1.4em}body.hst .opt small{font-size:calc(var(--u)*.8)}
+body.hst .opts{gap:8px 10px}body.hst .opt:not(.ok){background:rgba(255,255,255,.06)}body.hst .opt{font-size:calc(var(--u)*.95);min-height:0;padding:7px 12px;gap:10px;border-radius:8px;line-height:1.25}
+body.hst .opt .k{font-size:calc(var(--u)*1);width:1.2em}body.hst .opt small{font-size:calc(var(--u)*.8)}
 body.hst .cnt{font-size:calc(var(--u)*1.25)}body.hst .bar{height:10px}
 body.hst .row{min-height:3em;font-size:calc(var(--u)*1.1);padding:8px 14px;border-radius:10px}body.hst .row .sc{font-size:calc(var(--u)*1.3);width:3em}body.hst .row .an{font-size:calc(var(--u)*1.1);width:1.6em}
 body.hst button{font-size:var(--u);min-height:2.7em;padding:10px 16px;border-radius:10px}body.hst button.p{font-size:calc(var(--u)*1.1);padding:14px 18px}
@@ -101,6 +102,15 @@ body.hst textarea{min-height:10em}
 .sr{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid rgba(255,255,255,.08)}.pt+.sr{border-top:0}
 .sl{flex:1;min-width:0}.sl label{font-weight:700}.sl small{display:block;color:var(--dim);font-size:calc(var(--u)*.78);margin-top:3px}
 .sc2{display:flex;align-items:center;gap:8px;flex:none}.sc2 input{width:5.5em;text-align:center}.sc2 select{max-width:16em}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px 10px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+.sx{display:flex;flex-direction:column;gap:5px;min-width:0}.sx label{font:700 12px/1.2 var(--ui)!important;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sx .sc2{display:block;width:100%;min-width:0}
+.sx input,.sx select,.sx .seg button,.sr .seg button{box-sizing:border-box!important;width:100%!important;height:40px!important;min-height:40px!important;padding:0 6px!important;margin:0;font:600 14px/1.2 var(--ui)!important;letter-spacing:0!important;text-transform:none!important;border-radius:8px;border:1.5px solid var(--tile2)!important;background:var(--board)!important;color:var(--ink)!important;text-align:center;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sx input{display:block;line-height:normal!important}.sx select{display:block;color-scheme:dark;text-align-last:center;cursor:pointer;line-height:normal!important;padding:0 22px 0 6px!important}
+.sx .seg,.sr .seg{min-width:0!important;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.sx .seg button,.sr .seg button{cursor:pointer}
+.sx .seg button[aria-pressed="true"],.sr .seg button[aria-pressed="true"]{background:var(--ink)!important;color:#0e1c3a!important;border-color:var(--ink)!important;font-weight:700!important}
+.sr .seg{width:min(20em,100%)}
+@media (max-width:700px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense}.sx:has(.seg){grid-column:span 2}}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;min-width:15em}
 .lnk{background:transparent!important;border:0!important;color:var(--dim);text-align:left;min-height:0!important;padding:6px 0!important;text-decoration:underline}
 @media (max-width:900px){.hg{grid-template-columns:1fr}.sr{flex-wrap:wrap}}
@@ -128,7 +138,7 @@ const app=document.getElementById("app"),$=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let ed=null,showAdd=false,showMore=false,listOpen=false,expQ=-1,impNote="",role,code=null,uid=null,anon=true,st={ph:"lobby",qi:0,end:0,res:[]},teams=[],qs=[],keys=[],off=0,unsub=null,lastSig="",lastKey="",burstQi=-2,hostUid=null,tk,seenReset=null,closedRoom=false;
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
-const clampT=v=>Math.min(120,Math.max(5,Math.round(+v)||TQ));let hostTq=clampT(LS("nt-tq")||TQ);const clampR=v=>Math.min(30,Math.max(2,Math.round(+v)||8));let hostRt=clampR(LS("nt-rt")||8),hostMode=LS("nt-mode")==="auto"?"auto":"manual",autoBusy=false,allSeen=null,hostGr=[-1,0,3,5,10].includes(+LS("nt-gr"))&&LS("nt-gr")!==null?+LS("nt-gr"):0;let hostNq=+LS("nt-nq")||0;const NQ=()=>Math.min(qs.length,st.nq||qs.length),now=()=>Date.now()+off,me=()=>teams.find(t=>t.id===uid),res=()=>st.res||[];
+const clampT=v=>Math.min(120,Math.max(5,Math.round(+v)||TQ));let hostTq=clampT(LS("nt-tq")||TQ);const clampR=v=>Math.min(30,Math.max(2,Math.round(+v)||3));let hostRt=clampR(LS("nt-rt")||3),hostTp=LS("nt-tp")==="n"?"n":"f",hostMode=LS("nt-mode")==="auto"?"auto":"manual",autoBusy=false,allSeen=null,hostGr=[-1,0,3,5,10].includes(+LS("nt-gr"))&&LS("nt-gr")!==null?+LS("nt-gr"):0;let hostNq=+LS("nt-nq")||0;const NQ=()=>Math.min(qs.length,st.nq||qs.length),now=()=>Date.now()+off,me=()=>teams.find(t=>t.id===uid),res=()=>st.res||[];
 const pts=t=>res().reduce((s,c,i)=>s+(t.a[i]===c?100:0),0);
 function flap(text,el,anim,delay=0){el.innerHTML="";let n=0;
  String(text).toUpperCase().split(/\s+/).filter(Boolean).forEach(w=>{const wd=document.createElement("span");wd.className="w";el.appendChild(wd);
@@ -137,10 +147,10 @@ function flap(text,el,anim,delay=0){el.innerHTML="";let n=0;
 function paint(h,anim){app.innerHTML=h;app.querySelectorAll("[data-f]").forEach((el,i)=>flap(el.dataset.f,el,anim,i*140))}
 const err=m=>{for(const id of["err","err2"]){const e=$(id);if(e)e.textContent=m}};
 const optsHtml=(q,cls)=>q.o.map((o,k)=>`<button class="opt ${cls(k)}" data-k="${k}" aria-label="${esc(o)}"><span class="k">${L[k]}</span><span class="fl s" data-f="${esc(o)}"></span></button>`).join("");
-const top=(r,mid)=>`<div class="top"><button class="home" data-r="" aria-label="Početna stranica">NEXT TIME</button>${mid?`<span class="pcode" aria-label="Kod igre ${mid}">${mid}</span>`:""}<span>${r}</span></div>`;
+const RL={voditelj:"Voditelj",ekipa:"Ekipa",publika:"Publika"},rlb=()=>{const n=RL[role]||"";document.title="Next time"+(n?" · "+n:"");return n?`<span class="rl">${n}</span>`:""};const top=(r,mid)=>`<div class="top"><button class="home" data-r="" aria-label="Početna stranica">NEXT TIME</button>${rlb()}${mid?`<span class="pcode" aria-label="Kod igre ${mid}">${mid}</span>`:""}<span>${r===RL[role]?"":r}</span></div>`;
 
 const bankGet=()=>{try{const b=JSON.parse(LS("nt-bank")||"null");return b&&Array.isArray(b.Q)&&b.Q.length&&b.Q.length===b.K.length?b:null}catch(e){return null}};
-const sRow=(l,c,f,hint)=>`<div class="sr"><div class="sl"><label${f?` for="${f}"`:""}>${l}</label>${hint?`<small>${hint}</small>`:""}</div><div class="sc2">${c}</div></div>`;
+const sCell=(l,c,f,hint)=>`<div class="sx" title="${hint||""}"><label${f?` for="${f}"`:""}>${l}</label><div class="sc2">${c}</div></div>`;const sRow=(l,c,f,hint)=>`<div class="sr"><div class="sl"><label${f?` for="${f}"`:""}>${l}</label>${hint?`<small>${hint}</small>`:""}</div><div class="sc2">${c}</div></div>`;
 const edHtml=()=>`<div id="edbox" style="display:flex;flex-direction:column;gap:10px"><div class="ctl" style="position:sticky;top:0;z-index:5;background:var(--board);padding:8px 0"><button class="p" data-a="saveq">Spremi izmjene</button><button data-a="cancelq">Odustani</button></div><h2>Uredi pitanja</h2><p class="note">Kružić označava tačan odgovor. Odgovori C i D nisu obavezni. Izmjene važe tek kad klikneš "Spremi izmjene".</p>${ed.map((x,i)=>`<div class="chip" style="display:flex;flex-direction:column;gap:6px"><div class="note">Pitanje ${i+1}</div><input data-ei="${i}" data-ef="t" value="${esc(x.t)}" placeholder="Tekst pitanja" aria-label="Pitanje ${i+1}">${[0,1,2,3].map(k=>`<div style="display:flex;align-items:center;gap:8px"><input type="radio" name="k${i}" data-ei="${i}" data-ef="k" value="${k}" ${x.k===k?"checked":""} style="width:18px;height:18px;flex:none" aria-label="Tačan odgovor ${L[k]}, pitanje ${i+1}"><b>${L[k]}</b><input data-ei="${i}" data-ef="o${k}" value="${esc(x.o[k])}" placeholder="Odgovor ${L[k]}" aria-label="Odgovor ${L[k]}, pitanje ${i+1}"></div>`).join("")}<button data-a="del" data-i="${i}">Obriši ovo pitanje</button></div>`).join("")}<button data-a="addq">+ Dodaj pitanje</button><button class="p" data-a="saveq">Spremi izmjene</button><button data-a="cancelq">Odustani</button><div class="err" id="err2"></div></div>`;
 
 function leaveRoom(keepCode=false){
@@ -178,19 +188,19 @@ function team(){const m=me(),sig=JSON.stringify([st,m,code,qs.length]);if(sig===
  else if(st.ph==="lobby")h+='<h2>Čekamo početak</h2><p class="sub">Voditelj će uskoro pokrenuti prvo pitanje.</p>';
  else if(st.ph==="end"){
   const R=res(),okCnt=R.reduce((s,c,i)=>s+(m.a[i]===c?1:0),0);
-  h+=`<div class="chip" style="display:flex;flex-direction:column;gap:4px"><h2>Kraj igre</h2><p class="sub" style="color:var(--ink)">Vaši bodovi: <b>${pts(m)}</b> (${okCnt} / ${NQ()} tačnih)</p></div>`;
+  h+=`<div class="chip" style="display:flex;flex-direction:column;gap:4px"><h2>Kraj igre</h2><p class="sub" style="color:var(--ink)">Vaši bodovi: <b>${pts(m)}</b> (${okCnt} / ${NQ()} tačnih)</p><p class="sub" style="color:var(--ink)">Mjesto na rang listi: <b>${1+teams.filter(t=>pts(t)>pts(m)).length}. od ${teams.length}</b></p></div>`;
   h+=`<div class="ctl"><button class="p" data-a="leave">Nova igra (novi kod)</button><button data-r="">Početna stranica</button></div>`;
   h+=`<div class="note">Netačni odgovori</div><div class="rev">${okCnt===NQ()?'<div class="sub" style="color:var(--ink)">Svi odgovori su tačni. Bravo!</div>':""}${qs.slice(0,NQ()).map((q,i)=>{
    const ua=m.a[i],ca=R[i],hasU=ua!==undefined&&q.o[ua]!==undefined,hasC=ca!==undefined&&q.o[ca]!==undefined,ok=hasU&&ua===ca;if(ok)return"";
    const cls=ok?"g":hasU?"r":"";
    const uTxt=hasU?`${L[ua]}) ${esc(q.o[ua])}`:"Nije odgovoreno";
    const cTxt=hasC?`${L[ca]}) ${esc(q.o[ca])}`:"-";
-   return `<div class="rev-it ${cls}"><div class="rev-hd"><span>${i+1}. ${esc(q.t)}</span><span class="rev-bd">${ok?"✓":hasU?"✗":"—"}</span></div><div class="rev-sub">Vaš izbor: <b>${uTxt}</b>${!ok&&hasC?` • Tačno: <b>${cTxt}</b>`:""}</div></div>`;
+   return `<div class="rev-it ${cls}"><div class="rev-hd"><span>${i+1}. ${esc(q.t)}</span><span class="rev-bd">${ok?"✓":hasU?"✗":"—"}</span></div><div class="rev-sub">Vaš izbor: <b>${uTxt}</b></div></div>`;
   }).join("")}</div>`;
  }
  else{const q=qs[st.qi];if(!q)return;const a=m.a[st.qi],open=st.ph==="live"&&now()<st.end;
   h+=`<div class="note">Pitanje ${st.qi+1} od ${NQ()}</div>${st.ph==="live"?'<div class="cnt"><span>Preostalo vrijeme</span><span id="sec"></span></div><div class="bar"><i id="bar"></i></div>':""}<div class="fl" data-f="${esc(q.t)}"></div><div class="opts">${optsHtml(q,k=>a===k?"on":"")}</div><p class="sub">${st.ph==="revealed"?"Rezultat je otkriven. Bodovi: "+pts(m)+(st.auto&&st.nx?" Sljedeće pitanje stiže samo.":""):open?(a!==undefined?"Odgovor je zabilježen. Možeš ga promijeniti dok ne istekne vrijeme.":"Odaberi odgovor."):"Vrijeme je isteklo."}</p>`;
-  if(st.ph==="revealed"&&burstQi!==st.qi){burstQi=st.qi;const g=a===res()[st.qi];const f=document.createElement("div");f.id="flash";f.className=g?"g":"r";f.setAttribute("role","status");f.textContent=g?"Tačno":"Netačno";document.body.appendChild(f);setTimeout(()=>f.remove(),3600);if(navigator.vibrate)navigator.vibrate(g?[60]:[160])}}
+  if(st.ph==="revealed"&&burstQi!==st.qi){burstQi=st.qi;const g=a===res()[st.qi];const f=document.createElement("div");f.id="flash";f.className=g?"g":"r";f.setAttribute("role","status");f.textContent=st.qi<NQ()-1?"Novo pitanje "+(st.qi+2)+" od "+NQ():"Kraj kviza";f.className+=" big";f.dataset.q=st.qi;f.dataset.t0=Date.now();document.body.appendChild(f);if(navigator.vibrate)navigator.vibrate(g?[60]:[160])}}
  paint(h,anim)}
 async function teamClick(e){const b=e.target.closest("button");if(!b)return;
  if(b.dataset.a==="leave"){leaveRoom(false);return}
@@ -219,11 +229,11 @@ function host(){const ae=document.activeElement;if(ae&&ae.closest&&ae.closest("#
  if(!code)return paint(top("Voditelj")+`<h2>Nova igra</h2><p class="sub">Napravi sobu s novim kodom i zadnje spremljenim setom od ${(bankGet()||{Q:DEF}).Q.length} pitanja.</p><button class="p" data-a="room">Napravi igru</button><div class="err" id="err"></div>`,false);
  const q=qs[Math.min(st.qi,qs.length-1)],last=st.qi>=NQ()-1,live=(st.ph==="live"||st.ph==="revealed")&&q;
  const stTxt={lobby:"Čekaonica",live:"Pitanje je u toku",revealed:"Rezultat je otkriven",end:"Igra je završena"}[st.ph];
- let h=`<div class="hh"><button class="home" data-r="" aria-label="Početna stranica">Next time</button><span class="onl ${online?"on":"off"}"><i></i>${online?"Online":"Offline"}</span><span class="hcode">Kod igre<b>${esc(code)}</b></span><span class="hcode">Ekipa<b>${teams.length}</b></span><span class="hstat">${st.auto&&st.sg==="proc"?"Obrada odgovora":st.auto&&st.sg==="intro"?"Najava novog pitanja":stTxt}${st.auto?" · Autoplay":""}</span></div><div class="hg"><div class="hl">`;
+ let h=`<div class="hh"><button class="home" data-r="" aria-label="Početna stranica">Next time</button>${rlb()}<span class="onl ${online?"on":"off"}"><i></i>${online?"Online":"Offline"}</span><span class="hcode">Kod igre<b>${esc(code)}</b></span><span class="hcode">Ekipa<b>${teams.length}</b></span><span class="hstat">${st.auto&&st.sg==="proc"?"Obrada odgovora":st.auto&&st.sg==="intro"?"Najava novog pitanja":stTxt}${st.auto?" · Autoplay":""}</span></div><div class="hg"><div class="hl">`;
  if(live){h+=`<div class="chip"><div class="note" style="margin-bottom:6px">Pitanje ${st.qi+1} od ${NQ()}</div><h2>${esc(q.t)}</h2><div class="opts" style="margin-top:10px">${q.o.map((o,k)=>`<div class="opt ${k===keys[st.qi]?"ok":""}"><span class="k">${L[k]}</span>${esc(o)}${k===keys[st.qi]?' <small style="margin-left:auto">tačno</small>':""}</div>`).join("")}</div></div><div class="cnt"><span>Odgovorilo ${teams.filter(t=>t.a[st.qi]!==undefined).length} od ${teams.length}<b id="grs"></b></span><span id="sec"></span></div><div class="bar"><i id="bar"></i></div>`}
  if(qs.length&&st.ph!=="end"){const n=st.ph==="lobby"?0:st.qi+1,cur=st.ph==="lobby"?-1:st.qi;
   h+=`<div class="chip"><div class="note">Na redu: pitanje ${Math.min(n+1,NQ()+1)} od ${NQ()}</div>${n<NQ()&&qs[n]?esc(qs[n].t):"Ovo je bilo zadnje pitanje."}</div><details class="chip" id="ql"${listOpen?" open":""}><summary>Sva pitanja (${qs.length})</summary>${qs.map((x,i)=>`<div class="note" style="padding:4px 0;${i===cur?"color:var(--y)":""}">${i===cur?"▶ ":""}${i+1}. ${esc(x.t)}${i<cur||(i===cur&&st.ph==="revealed")?" ✓":""}</div>`).join("")}</details>`}
- if(st.ph==="lobby")h+=`<section class="pn"><div class="pt">Postavke kviza</div>${sRow("Način vođenja",`<div class="seg"><button data-a="mode" data-m="manual" class="${hostMode==="manual"?"p":""}" aria-pressed="${hostMode==="manual"}">Ručno</button><button data-a="mode" data-m="auto" class="${hostMode==="auto"?"p":""}" aria-pressed="${hostMode==="auto"}">Autoplay</button></div>`,"",hostMode==="auto"?"Pitanja idu sama. Ekran voditelja mora ostati otvoren cijelu igru.":"Sve pokrećeš ti dugmetom.")}${qs.length>1?sRow("Broj pitanja",`<input id="nqv" type="number" min="1" max="${qs.length}" value="${Math.min(qs.length,hostNq||qs.length)}">`,"nqv","od "+qs.length+" u bazi, igra se prvih N redom"):""}${sRow("Vrijeme za odgovor",`<input id="tqv" type="number" min="5" max="120" value="${hostTq}"><span>s</span>`,"tqv","5 do 120 sekundi")}${hostMode==="auto"?sRow("Kad svi odgovore",`<select id="gv">${[[0,"zaključaj odmah"],[3,"zaključaj za 3 s"],[5,"zaključaj za 5 s"],[10,"zaključaj za 10 s"],[-1,"čekaj da istekne vrijeme"]].map(([v,t])=>`<option value="${v}"${hostGr===v?" selected":""}>${t}</option>`).join("")}</select>`,"gv","dok traje vrijeme, ekipe mogu mijenjati odgovor")+sRow("Prikaz rezultata",`<input id="rtv" type="number" min="2" max="30" value="${hostRt}"><span>s</span>`,"rtv","2 do 30 sekundi prije sljedećeg pitanja"):""}</section>`;
+ if(st.ph==="lobby")h+=`<section class="pn"><div class="pt">Postavke kviza</div>${sRow("Način vođenja",`<div class="seg"><button data-a="mode" data-m="manual" class="${hostMode==="manual"?"p":""}" aria-pressed="${hostMode==="manual"}">Ručno</button><button data-a="mode" data-m="auto" class="${hostMode==="auto"?"p":""}" aria-pressed="${hostMode==="auto"}">Autoplay</button></div>`,"",hostMode==="auto"?"Pitanja idu sama. Ekran voditelja mora ostati otvoren cijelu igru.":"Sve pokrećeš ti dugmetom.")}<div class="sgrid">${qs.length>1?sCell("Broj pitanja",`<input id="nqv" type="number" min="1" max="${qs.length}" value="${Math.min(qs.length,hostNq||qs.length)}">`,"nqv","od "+qs.length+" u bazi, igra se prvih N redom"):""}${sCell("Vrijeme odgovora (s)",`<input id="tqv" type="number" min="5" max="120" value="${hostTq}">`,"tqv","5 do 120 sekundi")}${hostMode==="auto"?sCell("Zaključavanje",`<select id="gv">${[[0,"odmah"],[3,"za 3 s"],[5,"za 5 s"],[10,"za 10 s"],[-1,"kad istekne vrijeme"]].map(([v,t])=>`<option value="${v}"${hostGr===v?" selected":""}>${t}</option>`).join("")}</select>`,"gv","Kad svi odgovore. Dok traje vrijeme, ekipe mogu mijenjati odgovor")+sCell("Tempo pauza",`<div class="seg"><button data-a="tempo" data-m="f" class="${hostTp==="f"?"p":""}" aria-pressed="${hostTp==="f"}">Brzo</button><button data-a="tempo" data-m="n" class="${hostTp==="n"?"p":""}" aria-pressed="${hostTp==="n"}">Normalno</button></div>`,"","Brzo: kraće pauze između pitanja")+sCell("Prikaz rezultata (s)",`<input id="rtv" type="number" min="2" max="30" value="${hostRt}">`,"rtv","2 do 30 sekundi prije sljedećeg pitanja"):""}</div></section>`;
 if(st.auto&&st.nx&&["proc","res","intro"].includes(st.sg))h+=`<div class="chip cnt"><span>${st.sg==="proc"?"Rezultati za":st.sg==="intro"?"Novo pitanje za":last?"Kraj kviza za":"Najava novog pitanja za"}</span><span id="nxs"></span></div>`;
  h+=`<button class="p" data-a="main"${st.ph==="lobby"&&!teams.length?" disabled":""}>${{lobby:"Pokreni igru",live:st.auto?"Otkrij odmah":"Otkrij rezultat",revealed:last?(st.auto?"Završi odmah":"Završi igru"):(st.auto?"Sljedeće odmah":"Sljedeće pitanje"),end:"Nova igra"}[st.ph]}</button>${st.ph==="live"||st.ph==="revealed"?`<button data-a="autot">${st.auto?"Pauziraj autoplay (prebaci na ručno)":"Nastavi autoplay"}</button>`:""}<div class="ctl"><button data-a="reset">Vrati ekipe na početak</button><button data-a="newroom">Nova soba (novi kod)</button></div><div class="err" id="err"></div></div><div class="hr"><section class="pn"><div class="pt">Ekipe i bodovi</div>`;
  h+=teams.length?teams.map(t=>`<div class="row"><span class="nm">${esc(t.name)}</span><span class="an">${st.ph!=="lobby"&&t.a[st.qi]!==undefined?L[t.a[st.qi]]:"-"}</span><span class="sc">${pts(t)}</span></div>`).join(""):`<div class="chip note">Čekam da se ekipe prijave…</div>`;h+="</section>";
@@ -256,16 +266,16 @@ const parseAny=t=>{const tx=!t.includes("\t")&&/^\s*[-*•]?\s*\(?[A-Da-d][\)\.:
 async function seed(c,Q,K){await set(ref(db,"rooms/"+c+"/questions"),Q);await set(ref(db,"keys/"+c),K);keys=K;LS("nt-bank",JSON.stringify({Q,K}))}
 const SR=()=>ref(db,`rooms/${code}/state`),ex=()=>({resetAt:st.resetAt||0,...(st.nq?{nq:st.nq}:{}),...(st.auto?{auto:1,rt:st.rt||hostRt}:{})});
 const goStart=()=>set(SR(),{ph:"live",qi:0,end:now()+hostTq*1000,tq:hostTq,res:null,resetAt:st.resetAt||0,...(Math.min(qs.length,hostNq||qs.length)<qs.length?{nq:Math.min(qs.length,hostNq||qs.length)}:{}),...(hostMode==="auto"?{auto:1,rt:hostRt}:{})});
-const goReveal=()=>set(SR(),{ph:"revealed",qi:st.qi,end:st.end,tq:st.tq||hostTq,res:[...res().slice(0,st.qi),keys[st.qi]],...ex(),...(st.auto?{sg:"res",nx:now()+(st.rt||hostRt)*1000,ov:"Rezultati",ovu:now()+2500}:{})});
+const goReveal=()=>set(SR(),{ph:"revealed",qi:st.qi,end:st.end,tq:st.tq||hostTq,res:[...res().slice(0,st.qi),keys[st.qi]],...ex(),...(st.auto?{sg:"res",nx:now()+(st.rt||hostRt)*1000,ov:"Rezultati",ovu:now()+RO()}:{})});
 const goNext=()=>set(SR(),st.qi>=NQ()-1?{ph:"end",qi:st.qi,end:0,res:res(),...ex(),...(st.auto?{ov:"Kraj kviza\nRang lista",ovu:now()+3000}:{})}:{ph:"live",qi:st.qi+1,end:now()+(st.tq||hostTq)*1000,tq:st.tq||hostTq,res:res(),...ex()});
-const PR=2.5,IN=3;
+const PR=()=>hostTp==="f"?0.8:2.5,IN=()=>hostTp==="f"?1.5:3,RO=()=>hostTp==="f"?1500:2500;
 async function autoStep(){if(role!=="voditelj"||anon||!code||!st.auto||autoBusy||ed||!qs.length||keys.length!==qs.length||!online)return;
  try{if(st.ph==="live"){
    if(st.sg==="proc"){if(now()>=st.nx){autoBusy=true;await goReveal()}}
-   else{const all=teams.length>0&&teams.every(t=>t.a[st.qi]!==undefined);if(!all)allSeen=null;else if(!allSeen||allSeen.q!==st.qi)allSeen={q:st.qi,t:now()};if(now()>=st.end+400||(all&&hostGr>=0&&now()>=allSeen.t+hostGr*1000)){autoBusy=true;const u=now()+PR*1000;await update(SR(),{end:Math.min(st.end,now()),sg:"proc",nx:u,ov:"Obrada odgovora…",ovu:u})}}}
+   else{const all=teams.length>0&&teams.every(t=>t.a[st.qi]!==undefined);if(!all)allSeen=null;else if(!allSeen||allSeen.q!==st.qi)allSeen={q:st.qi,t:now()};if(now()>=st.end+400||(all&&hostGr>=0&&now()>=allSeen.t+hostGr*1000)){autoBusy=true;const u=now()+PR()*1000;await update(SR(),{end:Math.min(st.end,now()),sg:"proc",nx:u,ov:"Obrada odgovora…",ovu:u})}}}
   else if(st.ph==="revealed"&&st.nx&&now()>=st.nx){autoBusy=true;
    if(st.sg==="intro"||st.qi>=NQ()-1)await goNext();
-   else{const u=now()+IN*1000;await update(SR(),{sg:"intro",nx:u,ov:"Novo pitanje "+(st.qi+2)+" od "+NQ(),ovu:u})}}}
+   else{const u=now()+IN()*1000;await update(SR(),{sg:"intro",nx:u,ov:"Novo pitanje "+(st.qi+2)+" od "+NQ(),ovu:u})}}}
  catch(x){err("Autoplay: "+(x.code||x.message))}finally{autoBusy=false}}
 async function hostClick(e){const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,S=ref(db,`rooms/${code}/state`);
  try{
@@ -293,7 +303,7 @@ async function hostClick(e){const b=e.target.closest("[data-a]");if(!b)return;co
    await seed(code,add?qs.map(q=>({t:q.t,o:q.o})).concat(r.out):r.out,add?keys.concat(r.ks):r.ks);showAdd=false;lastSig="";render();return}
   if(a==="newroom"){if(!confirm("Zatvoriti ovu sobu i napraviti novu s novim kodom? Sve ekipe će biti vraćene na ekran za prijavu."))return;const oldCode=code;if(unsub)unsub();unsub=null;code=null;LS("nt-code","");history.replaceState(null,"",location.pathname+location.hash);st={ph:"lobby",qi:0,end:0,res:[]};teams=[];lastSig="";render();if(oldCode){LS("nt-prev",oldCode);await update(ref(db,"rooms/"+oldCode),{closed:true});await remove(ref(db,"keys/"+oldCode))}return}
   if(a==="reset"){if(!confirm("Vrati sve ekipe na ekran za novu prijavu i poništi bodove?"))return;await update(ref(db,"rooms/"+code),{teams:null,state:{ph:"lobby",qi:0,end:0,res:null,resetAt:now()}});return}
-  if(a==="addtog"){showAdd=!showAdd;lastSig="";render();return}if(a==="moretog"){showMore=!showMore;lastSig="";render();return}if(a==="mode"){hostMode=b.dataset.m==="auto"?"auto":"manual";LS("nt-mode",hostMode);lastSig="";render();return}
+  if(a==="addtog"){showAdd=!showAdd;lastSig="";render();return}if(a==="moretog"){showMore=!showMore;lastSig="";render();return}if(a==="tempo"){hostTp=b.dataset.m==="n"?"n":"f";LS("nt-tp",hostTp);lastSig="";render();return}if(a==="mode"){hostMode=b.dataset.m==="auto"?"auto":"manual";LS("nt-mode",hostMode);lastSig="";render();return}
   if(a==="autot"){if(st.auto)await update(S,{auto:null,nx:null,rt:null,sg:null,ov:null,ovu:null});else{const rt=st.rt||hostRt;await update(S,{auto:1,rt,sg:st.ph==="revealed"?"res":null,nx:st.ph==="revealed"?now()+rt*1000:null})}return}
   if(a==="main"){if(ed)return err("Spremi ili odustani od izmjena pitanja prije početka igre.");
    if(st.ph==="lobby")await goStart();
@@ -303,10 +313,10 @@ async function hostClick(e){const b=e.target.closest("[data-a]");if(!b)return;co
  }catch(x){err(x.code==="auth/invalid-credential"?"Pogrešan email ili lozinka.":"Greška: "+(x.code||x.message))}}
 
 /* ---- pokretanje ---- */
-function ovTick(){let t=st.ov&&st.ovu&&now()<st.ovu?st.ov:"";if(role==="voditelj"||(role==="ekipa"&&t==="Rezultati"))t="";let o=$("ov");
+function ovTick(){let t=st.ov&&st.ovu&&now()<st.ovu?st.ov:"";if(role==="voditelj"||(role==="ekipa"&&t==="Rezultati"))t="";if(role==="ekipa"&&$("flash"))t="";let o=$("ov");
  if(t){if(!o){o=document.createElement("div");o.id="ov";o.setAttribute("role","status");document.body.appendChild(o);requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add("on")))}else if(o.dataset.out){delete o.dataset.out;o.classList.add("on")}if(o.dataset.t!==t){o.dataset.t=t;{const [a,b]=t.split("\n");o.innerHTML='<div class="fl" id="ovb"></div><span>'+esc(a)+"</span>"+(b?"<em>"+esc(b)+"</em>":"");flap("Next time",$("ovb"),true,250)}}}
  else if(o&&!o.dataset.out){o.dataset.out=1;o.classList.remove("on");setTimeout(()=>{if(o.dataset.out)o.remove()},800)}}
-function tick(){ovTick();{const g=$("grs");if(g)g.textContent=st.auto&&st.ph==="live"&&!st.sg&&allSeen&&allSeen.q===st.qi&&hostGr>0?" · zaključavanje za "+Math.max(0,Math.ceil((allSeen.t+hostGr*1000-now())/1000))+" s":""}if(role==="voditelj")autoStep();const nx=$("nxs");if(nx&&st.nx)nx.textContent=Math.max(0,Math.ceil((st.nx-now())/1000))+" s";const s=$("sec"),b=$("bar");if(!s||!b)return;const l=st.ph==="live"?Math.max(0,Math.ceil((st.end-now())/1000)):0;s.textContent=l+" s";b.style.width=Math.min(100,l/(st.tq||TQ)*100)+"%";if(l===0&&role==="ekipa"&&st.ph==="live"&&expQ!==st.qi){expQ=st.qi;lastSig="";render()}}
+function tick(){ovTick();if(role==="ekipa"){const f=$("flash");if(f){if(st.ph!=="revealed"||f.dataset.q!==String(st.qi))f.remove();}}{const g=$("grs");if(g)g.textContent=st.auto&&st.ph==="live"&&!st.sg&&allSeen&&allSeen.q===st.qi&&hostGr>0?" · zaključavanje za "+Math.max(0,Math.ceil((allSeen.t+hostGr*1000-now())/1000))+" s":""}if(role==="voditelj")autoStep();const nx=$("nxs");if(nx&&st.nx)nx.textContent=Math.max(0,Math.ceil((st.nx-now())/1000))+" s";const s=$("sec"),b=$("bar");if(!s||!b)return;const l=st.ph==="live"?Math.max(0,Math.ceil((st.end-now())/1000)):0;s.textContent=l+" s";b.style.width=Math.min(100,l/(st.tq||TQ)*100)+"%";if(l===0&&role==="ekipa"&&st.ph==="live"&&expQ!==st.qi){expQ=st.qi;lastSig="";render()}}
 function render(){if(role==="ekipa")team();else if(role==="voditelj")host();else if(role==="publika")pub();tick()}
 function boot(){const q=new URLSearchParams(location.search).get("k"),c=(q||LS("nt-code")||"").toUpperCase();
  if(role==="publika"&&!c)return paint(top("Publika")+`<h2>Kod igre</h2><input id="kc" maxlength="4" aria-label="Kod igre"><button class="p" data-a="pc">Prikaži</button>`,false);
