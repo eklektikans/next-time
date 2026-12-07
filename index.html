@@ -26,6 +26,7 @@ textarea{font:13px ui-monospace,monospace;min-height:110px}
 body.pub .fl{--cw:calc(var(--k)*1.1);--ch:calc(var(--k)*1.66);--fs:calc(var(--k)*1.38);gap:8px calc(var(--k)*.5)}
 body.pub .fl.s{--cw:calc(var(--k)*.74);--ch:calc(var(--k)*1.15);--fs:calc(var(--k)*.93)}
 body.pub .fl.m{--cw:calc(var(--k)*.81);--ch:calc(var(--k)*1.25);--fs:calc(var(--k)*1.04)}
+body.pub .fl.lb-t{--cw:calc(var(--k)*.81);--ch:calc(var(--k)*1.25);--fs:calc(var(--k)*1.04);color:var(--r)}
 body.pub .ans-ok .c{background:linear-gradient(#f3efe3 50%,#e2dccb 50%);color:#000}
 body.pub .ans-ok .c::after{background:rgba(0,0,0,.22)}
 .fl.x{--cw:calc(var(--k)*2.6);--ch:calc(var(--k)*3.9);--fs:calc(var(--k)*3.2)}.w{display:inline-flex;gap:2px}
@@ -70,7 +71,7 @@ body.hst .opt .k{font-size:15px;width:18px}
 body.hst .opt small{font-size:12px;color:var(--dim)}
 body.hst .cnt{font:600 14px var(--ui)}body.hst .bar{height:6px}
 body.hst .row{min-height:38px;font-size:14px;padding:6px 10px}body.hst .row .sc{font:700 15px var(--ui);width:54px}body.hst .row .an{font:700 14px var(--ui);width:24px}
-body.hst button{padding:8px 12px;min-height:36px;font:600 14px var(--ui)}body.hst button.p{font:700 15px var(--ui);padding:10px 14px}
+body.hst button{padding:8px 12px;min-height:36px;font:600 14px var(--ui)}body.hst button.p{font-size:15px;padding:10px 14px}
 body.hst .note{font-size:13px}body.hst input,body.hst textarea{font-size:14px;padding:9px 10px}
 body.tm{--board:#000;--tile:#1a1a1a;--tile2:#3a3a3a;--line:#000}body.tm .c{background:linear-gradient(#1f1f1f 50%,#141414 50%)}
 body.pub .pcode{font:700 calc(var(--k)*2.4) var(--flap);letter-spacing:.18em;color:var(--ink);line-height:1}
@@ -146,6 +147,66 @@ body.pub .lbr .row{padding:calc(.7vh*var(--s,1)) .9vw;min-height:0;gap:.8vw;bord
 body.pub .lbr .rk{font-size:calc(var(--k)*.8*var(--s,1));width:1.5em}
 body.pub .lbr .sc{font-size:calc(var(--k)*.9*var(--s,1));width:2.2em}
 body.pub .lbr .st{font-size:calc(var(--k)*.7*var(--s,1));padding:2px 6px;width:auto}
+
+/* publika: uređeno zaglavlje */
+.pcw{display:contents}.pcw small{display:none}
+body.pub .top{--ac:#f2b705;position:relative;overflow:hidden;justify-content:flex-start;gap:calc(var(--k)*1.2);padding:calc(var(--k)*.75) calc(var(--k)*1.3) calc(var(--k)*.95);border:1px solid #2f4a86;border-radius:calc(var(--k)*1.1);background:radial-gradient(120% 220% at 0% 0%,rgba(242,183,5,.16),transparent 45%),radial-gradient(90% 200% at 100% 0%,rgba(76,201,240,.16),transparent 50%),linear-gradient(135deg,#223b72,#16294f 55%,#0f2045);box-shadow:0 1vh 3vh rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.1)}
+body.pub .top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--k)*.22);background:linear-gradient(90deg,#f2b705,#ff8a3d 35%,#e84f86 65%,#4cc9f0)}
+body.pub .home{box-shadow:0 .4vh 1.4vh rgba(242,183,5,.45),inset 0 -.3vh 0 rgba(0,0,0,.15);letter-spacing:.03em;text-transform:uppercase}
+body.pub .rl{font-size:calc(var(--k)*.95);letter-spacing:.14em;border:0;background:#4cc9f0;color:#08142e;padding:.28em .9em .22em;display:inline-flex;align-items:center;gap:.5em;box-shadow:0 .4vh 1.4vh rgba(76,201,240,.35)}
+body.pub .rl::before{content:"";width:.55em;height:.55em;border-radius:50%;background:#08142e}
+body.pub .jg{flex:1;justify-content:center;gap:calc(var(--k)*2)}
+body.pub .fl.jn::after{content:"\2192";align-self:center;margin-left:calc(var(--k)*.4);font:700 calc(var(--k)*1.7) var(--flap);color:var(--ac)}
+body.pub .pcw{display:flex;align-items:center;gap:calc(var(--k)*.9);background:#07122a;border:calc(var(--k)*.1) solid var(--ac);border-radius:calc(var(--k)*.8);padding:calc(var(--k)*.3) calc(var(--k)*1.1);box-shadow:0 0 calc(var(--k)*1.2) rgba(242,183,5,.35),inset 0 0 calc(var(--k)*.8) rgba(242,183,5,.12)}
+body.pub .pcw small{display:block;font:600 calc(var(--k)*.52)/1.15 var(--ui);letter-spacing:.22em;color:var(--ac);text-align:right;white-space:nowrap}
+body.pub .pcode{font-size:calc(var(--k)*2);letter-spacing:.16em;margin-right:-.16em;color:#fff}
+body.pub .top>.stt{--sc:var(--y);display:inline-flex;align-items:center;gap:.55em;margin-left:auto;font:700 calc(var(--k)*1.35) var(--flap);color:var(--sc);background:rgba(7,18,42,.55);border:2px solid var(--sc);border-radius:999px;padding:.2em .85em .15em}
+body.pub .stt:empty{display:none}
+body.pub .stt::before{content:"";width:.5em;height:.5em;border-radius:50%;background:var(--sc);box-shadow:0 0 .7em var(--sc)}
+body.pub .stt[data-ph="live"]{--sc:#4cd68a}body.pub .stt[data-ph="live"]::before{animation:pls 1.2s ease-in-out infinite}
+body.pub .stt[data-ph="revealed"]{--sc:#4cc9f0}body.pub .stt[data-ph="end"]{--sc:#ff6b9a}
+@keyframes pls{50%{opacity:.25;transform:scale(.7)}}@media (prefers-reduced-motion:reduce){body.pub .stt::before{animation:none!important}}
+
+body.pub .fl.jn{align-items:center}
+body.pub .top .fl .c{background:linear-gradient(#0a1633 50%,#07112a 50%);box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+body.pub .top .fl .c::after{background:rgba(255,255,255,.16)}
+
+/* ugađanje veličina za TV */
+body.pub .top{gap:calc(var(--k)*.8);padding:calc(var(--k)*.6) calc(var(--k)*.9) calc(var(--k)*.8)}
+body.pub .jg{min-width:0;gap:calc(var(--k)*.9)}
+body.pub .fl.jn::after{font-size:calc(var(--k)*1.2);margin-left:calc(var(--k)*.1)}
+body.pub .pcw{flex-direction:column;gap:calc(var(--k)*.05);padding:calc(var(--k)*.22) calc(var(--k)*.9) calc(var(--k)*.28)}
+body.pub .pcw small{text-align:center;margin-right:-.22em;font-size:calc(var(--k)*.45)}
+body.pub .pcode{font-size:calc(var(--k)*1.6)}
+body.pub .top>.stt{font-size:calc(var(--k)*1.15)}
+body.pub .rl{font-size:calc(var(--k)*.8)}
+
+body.pub .fl.jn::after{display:none}
+body.pub .fl.jn{--cw:calc(var(--k)*.68);--ch:calc(var(--k)*1.05);--fs:calc(var(--k)*.88);gap:0 calc(var(--k)*.3)}
+body.pub .fl.jn .w{gap:calc(var(--k)*.06)}
+body.pub .home{font-size:calc(var(--k)*1.35)}
+body.pub .rl{padding:.25em .7em .2em;font-size:calc(var(--k)*.72)}
+body.pub .jg{gap:calc(var(--k)*.7)}
+body.pub .pcw{padding:calc(var(--k)*.2) calc(var(--k)*.7) calc(var(--k)*.26)}
+body.pub .pcode{font-size:calc(var(--k)*1.5)}
+body.pub .top>.stt{font-size:calc(var(--k)*1.05);padding:.2em .7em .15em}
+
+/* ekipa: ekran Kraj igre */
+body.tm .fin{background:var(--tile);border-radius:16px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:14px;box-shadow:inset 0 0 0 1px var(--tile2)}
+body.tm .fin.win{box-shadow:inset 0 0 0 2px var(--y)}
+body.tm .fin-k{font:700 13px var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+body.tm .fin-m{display:flex;align-items:center;gap:12px}
+body.tm .fin-rk{font:700 64px/1 var(--flap);color:var(--y)}
+body.tm .fin-of{font:600 14px/1.3 var(--ui);color:var(--dim);flex:1}
+body.tm .fin-pt{display:flex;flex-direction:column;align-items:flex-end}
+body.tm .fin-pt b{font:700 44px/1 var(--flap);color:var(--ink)}body.tm .fin-pt small{font:600 12px var(--ui);color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+body.tm .fin-bar{height:8px;border-radius:6px;background:var(--tile2);overflow:hidden}body.tm .fin-bar i{display:block;height:100%;background:var(--g);border-radius:6px}
+body.tm .fin-s{display:flex;justify-content:space-between;font:600 14px var(--ui);color:var(--dim)}body.tm .fin-s b{color:var(--ink);font-weight:700}
+body.tm .fin-t{display:flex;align-items:center;gap:8px;font:700 13px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:4px}
+body.tm .fin-t span{background:var(--r);color:#fff;border-radius:999px;padding:1px 9px;letter-spacing:0;font-size:13px}
+body.tm .fin-ok{background:#173d29;border-radius:12px;padding:14px;font:700 17px var(--flap);color:var(--ink);text-align:center}
+body.tm .rev-it{border-radius:12px;padding:12px 14px;background:var(--tile)}
+body.tm .rev-hd{font:600 15px/1.35 var(--ui)}
 </style>
 </head>
 <body>
@@ -179,7 +240,7 @@ function flap(text,el,anim,delay=0){el.innerHTML="";let n=0;
 function paint(h,anim){app.innerHTML=h;app.querySelectorAll("[data-f]").forEach((el,i)=>flap(el.dataset.f,el,anim,i*140))}
 const err=m=>{for(const id of["err","err2"]){const e=$(id);if(e)e.textContent=m}};
 const optsHtml=(q,cls)=>q.o.map((o,k)=>`<button class="opt ${cls(k)}" data-k="${k}" aria-label="${esc(o)}"><span class="k">${L[k]}</span><span class="fl s" data-f="${esc(o)}"></span></button>`).join("");
-const RL={voditelj:"Voditelj",ekipa:"Ekipa",publika:"Publika"},rlb=()=>{const n=RL[role]||"";document.title="Next time"+(n?" · "+n:"");return n?`<span class="rl">${n}</span>`:""};const top=(r,mid,pre)=>`<div class="top"><button class="home" data-r="" aria-label="Početna stranica">NEXT TIME</button>${rlb()}${mid?`<span class="jg">${pre||""}<span class="pcode" aria-label="Kod igre ${mid}">${mid}</span></span>`:""}<span>${r===RL[role]?"":r}</span></div>`;
+const RL={voditelj:"Voditelj",ekipa:"Ekipa",publika:"Publika"},rlb=()=>{const n=RL[role]||"";document.title="Next time"+(n?" · "+n:"");return n?`<span class="rl">${n}</span>`:""};const top=(r,mid,pre)=>`<div class="top"><button class="home" data-r="" aria-label="Početna stranica">NEXT TIME</button>${rlb()}${mid?`<span class="jg">${pre||""}<span class="pcw"><small>KOD IGRE</small><span class="pcode" aria-label="Kod igre ${mid}">${mid}</span></span></span>`:""}<span class="stt" data-ph="${role==="publika"?st.ph:""}">${r===RL[role]?"":r}</span></div>`;
 
 const bankGet=()=>{try{const b=JSON.parse(LS("nt-bank")||"null");return b&&Array.isArray(b.Q)&&b.Q.length&&b.Q.length===b.K.length?b:null}catch(e){return null}};
 const sCell=(l,c,f,hint)=>`<div class="sx" title="${hint||""}"><label${f?` for="${f}"`:""}>${l}</label><div class="sc2">${c}</div></div>`;const sRow=(l,c,f,hint)=>`<div class="sr"><div class="sl"><label${f?` for="${f}"`:""}>${l}</label>${hint?`<small>${hint}</small>`:""}</div><div class="sc2">${c}</div></div>`;
@@ -216,13 +277,13 @@ addEventListener("offline",()=>{online=false;lastSig="";if(role==="voditelj")ren
 function team(){const m=me(),sig=JSON.stringify([st,m,code,qs.length]);if(sig===lastSig)return;lastSig=sig;
  const key=st.ph+st.qi,anim=key!==lastKey;lastKey=key;
  let h=top(m?`<span class="tn">${esc(m.name)}</span> <button data-a="leave" style="margin-left:8px;padding:6px 10px;min-height:0;font-size:13px">Novi kod</button>`:"");
- if(!m)h+=`<h2>Uđi u igru</h2><input id="kc" maxlength="4" placeholder="Kod igre" value="${esc(code||"")}" autocapitalize="characters" aria-label="Kod igre"><input id="nm" maxlength="24" placeholder="Ime ekipe" aria-label="Ime ekipe"><button class="p" data-a="join">Uđi</button><div class="err" id="err"></div>`;
+ if(!m)h+=`<h2>Prijavi se</h2><input id="kc" maxlength="4" placeholder="Kod igre" value="${esc(code||"")}" autocapitalize="characters" aria-label="Kod igre"><input id="nm" maxlength="24" placeholder="Ime ekipe" aria-label="Ime ekipe"><button class="p" data-a="join">Pokreni</button><div class="err" id="err"></div>`;
  else if(st.ph==="lobby")h+='<h2>Čekamo početak</h2><p class="sub">Voditelj će uskoro pokrenuti prvo pitanje.</p>';
  else if(st.ph==="end"){
   const R=res(),okCnt=R.reduce((s,c,i)=>s+(m.a[i]===c?1:0),0);
-  h+=`<div class="chip" style="display:flex;flex-direction:column;gap:4px"><h2>Kraj igre</h2><p class="sub" style="color:var(--ink)">Vaši bodovi: <b>${pts(m)}</b> (${okCnt} / ${NQ()} tačnih)</p><p class="sub" style="color:var(--ink)">Mjesto na rang listi: <b>${1+teams.filter(t=>pts(t)>pts(m)).length}. od ${teams.length}</b></p></div>`;
-  h+=`<div class="ctl"><button class="p" data-a="leave">Nova igra (novi kod)</button><button data-r="">Početna stranica</button></div>`;
-  h+=`<div class="note">Netačni odgovori</div><div class="rev">${okCnt===NQ()?'<div class="sub" style="color:var(--ink)">Svi odgovori su tačni. Bravo!</div>':""}${Array.from({length:NQ()},(_,i)=>qs[QX(i)]).map((q,i)=>{
+  const rk=1+teams.filter(t=>pts(t)>pts(m)).length,pc=NQ()?Math.round(okCnt/NQ()*100):0;
+  h+=`<section class="fin${rk===1?" win":""}"><div class="fin-k">Kraj igre</div><div class="fin-m"><span class="fin-rk">${rk}.</span><span class="fin-of">mjesto<br>od ${teams.length} ${teams.length===1?"ekipe":"ekipa"}</span><span class="fin-pt"><b>${pts(m)}</b><small>bodova</small></span></div><div class="fin-bar" role="img" aria-label="${okCnt} od ${NQ()} tačnih"><i style="width:${pc}%"></i></div><div class="fin-s"><span><b>${okCnt}</b> tačnih</span><span><b>${NQ()-okCnt}</b> netačnih</span><span><b>${pc}%</b></span></div></section>`;
+  h+=`<div class="fin-t">Netačni odgovori${NQ()-okCnt?`<span>${NQ()-okCnt}</span>`:""}</div><div class="rev">${okCnt===NQ()?'<div class="fin-ok">Svi odgovori su tačni. Bravo!</div>':""}${Array.from({length:NQ()},(_,i)=>qs[QX(i)]).map((q,i)=>{
    const ua=m.a[i],ca=R[i],hasU=ua!==undefined&&q.o[ua]!==undefined,hasC=ca!==undefined&&q.o[ca]!==undefined,ok=hasU&&ua===ca;if(ok)return"";
    const cls=ok?"g":hasU?"r":"";
    const uTxt=hasU?`${L[ua]}) ${esc(q.o[ua])}`:"Nije odgovoreno";
@@ -250,7 +311,7 @@ function pub(){if(!code)return;
  if(st.ph==="lobby")h+=`<div class="chips">${teams.map(t=>`<div class="chip"><div class="fl m" data-f="${esc(t.name)}"></div></div>`).join("")}</div>`;
  else if(st.ph==="live"&&q)h+=`<div class="fl" data-f="${esc(q.t)}"></div><div class="opts">${optsHtml(q,()=>"")}</div><div class="cnt"><span>Odgovorilo ${teams.filter(t=>t.a[st.qi]!==undefined).length} od ${teams.length}</span><span id="sec"></span></div><div class="bar"><i id="bar"></i></div>`;
  else{const list=[...teams].sort((a,b)=>pts(b)-pts(a));
-  if(st.ph==="end")h+=`<div class="fl x" data-f="Rang lista"></div>`;
+  if(st.ph==="end")h+=`<div class="fl lb-t" data-f="Rang lista"></div>`;
   else if(q)h+=`<div class="note">Tačan odgovor</div><div class="fl m ans-ok" data-f="${L[res()[st.qi]]} ${esc(q.o[res()[st.qi]]||"")}"></div>`;
   const mk=(t,i,c)=>{const g=t.a[st.qi]===res()[st.qi];return `<div class="row"><span class="rk">${i+1}</span><span class="nm"><span class="fl ${c}" data-f="${esc(t.name)}"></span></span>${st.ph==="revealed"?`<span class="st ${g?"g":"r"}">${g?"✓":"✗"}</span>`:""}<span class="sc">${pts(t)}</span></div>`};
   const t3=list.slice(0,3),rest=list.slice(3);
@@ -271,7 +332,7 @@ function host(){const ae=document.activeElement;if(ae&&ae.closest&&ae.closest("#
 if(st.auto&&st.nx&&["proc","res","intro"].includes(st.sg))h+=`<div class="chip cnt"><span>${st.sg==="proc"?"Rezultati za":st.sg==="intro"?"Novo pitanje za":last?"Kraj kviza za":"Najava novog pitanja za"}</span><span id="nxs"></span></div>`;
  h+=`<button class="p" data-a="main"${st.ph==="lobby"&&!teams.length?" disabled":""}>${{lobby:"Pokreni igru",live:st.auto?"Otkrij odmah":"Otkrij rezultat",revealed:last?(st.auto?"Završi odmah":"Završi igru"):(st.auto?"Sljedeće odmah":"Sljedeće pitanje"),end:"Nova igra"}[st.ph]}</button>${st.ph==="live"||st.ph==="revealed"?`<button data-a="autot">${st.auto?"Pauziraj autoplay (prebaci na ručno)":"Nastavi autoplay"}</button>`:""}<div class="ctl"><button data-a="reset">Vrati ekipe na početak</button><button data-a="newroom">Nova soba (novi kod)</button></div><div class="err" id="err"></div></div><div class="hr"><section class="pn"><div class="pt">Ekipe i bodovi</div>`;
  h+=teams.length?teams.map(t=>`<div class="row"><span class="nm">${esc(t.name)}</span><span class="an">${st.ph!=="lobby"&&t.a[st.qi]!==undefined?L[t.a[st.qi]]:"-"}</span><span class="sc">${pts(t)}</span></div>`).join(""):`<div class="chip note">Čekam da se ekipe prijave…</div>`;h+="</section>";
- if(st.ph==="lobby")h+=ed?edHtml():`<section class="pn"><div class="pt">Pitanja u igri: ${qs.length}</div>${impNote?`<div class="note">${esc(impNote)}</div>`:""}<div class="ctl"><button class="p" data-a="edit">Uredi pitanja</button><button class="p" data-a="addtog" aria-expanded="${showAdd}">Dodaj pitanja (zalijepi)</button></div>${showAdd?`<div class="note">Zalijepi pitanja (npr. od ChatGPT-a ili Claudea): pitanje, pa odgovori A) B) C) D), pa "Tačan odgovor: B". Radi i tabela iz Excela (pitanje | A | B | C | D | tačno).</div><textarea id="csv" placeholder="1. Glavni grad Francuske?&#10;A) Rim&#10;B) Pariz&#10;C) Madrid&#10;D) Berlin&#10;Tačan odgovor: B" aria-label="Pitanja za dodavanje"></textarea><div class="ctl"><button class="p" data-a="impadd">Dodaj na postojeća</button><button data-a="imp">Zamijeni sva</button></div>`:""}<button class="lnk" data-a="moretog" aria-expanded="${showMore}">${showMore?"Manje opcija ▲":"Više opcija ▼"}</button>${showMore?`<div class="ctl"><button data-a="exp">Prikaži postojeća kao tabelu</button><button data-a="defq">Vrati ugrađeni set</button></div>`:""}</section>`;
+ if(st.ph==="lobby")h+=ed?edHtml():`<section class="pn"><div class="pt">Pitanja u igri: ${qs.length}</div>${impNote?`<div class="note">${esc(impNote)}</div>`:""}<div class="ctl"><button class="p" data-a="edit">Uredi pitanja</button><button class="p" data-a="addtog" aria-expanded="${showAdd}">Dodaj pitanja (zalijepi)</button></div>${showAdd?`<div class="note">Zalijepi pitanja (npr. od ChatGPT-a ili Claudea): pitanje, pa odgovori A) B) C) D), pa "Tačan odgovor: B". Radi i tabela iz Excela (pitanje | A | B | C | D | tačno).</div><textarea id="csv" placeholder="1. Glavni grad Francuske?&#10;A) Rim&#10;B) Pariz&#10;C) Madrid&#10;D) Berlin&#10;Tačan odgovor: B" aria-label="Pitanja za dodavanje"></textarea><div class="ctl"><button class="p" data-a="impadd">Dodaj na postojeća</button><button class="p" data-a="imp">Zamijeni sva</button></div>`:""}<button class="lnk" data-a="moretog" aria-expanded="${showMore}">${showMore?"Manje opcija ▲":"Više opcija ▼"}</button>${showMore?`<div class="ctl"><button data-a="exp">Prikaži postojeća kao tabelu</button><button data-a="defq">Vrati ugrađeni set</button></div>`:""}</section>`;
  const y=scrollY;paint(h+'</div></div>',false);scrollTo(0,y)}
 const code4=()=>Array.from({length:4},()=>"ABCDEFGHJKMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*31)]).join("");
 function parse(t){const ls=t.replace(/^\uFEFF/,"").split(/\r?\n/).filter(x=>x.trim()),d=ls.some(x=>x.includes("\t"))?"\t":ls.some(x=>x.includes(";"))?";":",",out=[],ks=[],bad=[];
