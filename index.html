@@ -23,9 +23,9 @@ input,textarea{width:100%;background:var(--board);color:var(--ink);border:1.5px 
 textarea{font:13px ui-monospace,monospace;min-height:110px}
 .fl{--cw:var(--k);--ch:calc(var(--k)*1.55);--fs:calc(var(--k)*1.3);display:flex;flex-wrap:wrap;gap:6px calc(var(--k)*.55);min-height:calc(var(--k)*1.6)}
 .fl.s{--cw:calc(var(--k)*.76);--ch:calc(var(--k)*1.18);--fs:calc(var(--k)*.98)}.fl.m{--cw:calc(var(--k)*.78);--ch:calc(var(--k)*1.2);--fs:calc(var(--k)*1.02)}
-body.pub .fl{--cw:calc(var(--k)*1.24);--ch:calc(var(--k)*1.88);--fs:calc(var(--k)*1.56);gap:8px calc(var(--k)*.5)}
-body.pub .fl.s{--cw:calc(var(--k)*.84);--ch:calc(var(--k)*1.3);--fs:calc(var(--k)*1.06)}
-body.pub .fl.m{--cw:calc(var(--k)*.92);--ch:calc(var(--k)*1.42);--fs:calc(var(--k)*1.18)}
+body.pub .fl{--cw:calc(var(--k)*1.1);--ch:calc(var(--k)*1.66);--fs:calc(var(--k)*1.38);gap:8px calc(var(--k)*.5)}
+body.pub .fl.s{--cw:calc(var(--k)*.74);--ch:calc(var(--k)*1.15);--fs:calc(var(--k)*.93)}
+body.pub .fl.m{--cw:calc(var(--k)*.81);--ch:calc(var(--k)*1.25);--fs:calc(var(--k)*1.04)}
 body.pub .ans-ok .c{background:linear-gradient(#f3efe3 50%,#e2dccb 50%);color:#000}
 body.pub .ans-ok .c::after{background:rgba(0,0,0,.22)}
 .fl.x{--cw:calc(var(--k)*2.6);--ch:calc(var(--k)*3.9);--fs:calc(var(--k)*3.2)}.w{display:inline-flex;gap:2px}
@@ -128,6 +128,24 @@ body.hst .home{background:var(--y);color:#000;border-radius:999px;padding:.18em 
 .mrow .seg button[aria-pressed="true"],.sx .seg[data-g="tempo"] button[aria-pressed="true"]{background:#4cc27a!important;border-color:#4cc27a!important;color:#0e1c3a!important;font-weight:700!important}
 .pn .ctl button:not(.p){background:var(--board)!important;border:1.5px solid var(--tile2)!important;border-radius:8px;color:var(--ink)!important;font:600 16px var(--ui);min-height:46px;padding:10px 14px}
 .pn .ctl button:not(.p):hover{border-color:var(--dim)!important}
+
+/* publika: gornji red, rang lista 2/3 + 1/3 */
+body.pub .top{align-items:center;gap:2vw;flex-wrap:nowrap}body.pub .top>*,body.pub .home{white-space:nowrap}body.pub .home{flex:none}.jg{display:flex;align-items:center;gap:calc(var(--k)*1.2)}
+body.pub .fl.jn{color:var(--ink);--cw:calc(var(--k)*.8);--ch:calc(var(--k)*1.2);--fs:calc(var(--k)*.98);flex-wrap:nowrap;min-height:0}
+body.pub .fl.x{--cw:calc(var(--k)*1.7);--ch:calc(var(--k)*2.6);--fs:calc(var(--k)*2.1)}
+.lb{display:grid;grid-template-columns:2fr 1fr;gap:2.2vw;align-items:start}.lb.one{grid-template-columns:1fr}
+.lbl,.lbr{display:flex;flex-direction:column;min-width:0}.lbl{gap:1.6vh}.lbr{gap:calc(.9vh*var(--s,1))}
+.rk{font-family:var(--flap);font-weight:700;color:var(--y);text-align:center;flex:none}
+body.pub .fl.l{--cw:calc(var(--k)*.88);--ch:calc(var(--k)*1.35);--fs:calc(var(--k)*1.12);min-height:0}
+body.pub .fl.d{--cw:calc(var(--k)*.52*var(--s,1));--ch:calc(var(--k)*.8*var(--s,1));--fs:calc(var(--k)*.65*var(--s,1));gap:3px calc(var(--k)*.3);min-height:0}
+body.pub .lbl .row{padding:2.2vh 1.6vw;min-height:calc(var(--k)*2.6);gap:1.4vw;border-radius:10px}
+body.pub .lbl .rk{font-size:calc(var(--k)*2.2);width:1.1em}
+body.pub .lbl .sc{font-size:calc(var(--k)*1.9);width:auto;min-width:2.4em}
+body.pub .lbl .st{font-size:calc(var(--k)*1.2);width:calc(var(--k)*2)}
+body.pub .lbr .row{padding:calc(.7vh*var(--s,1)) .9vw;min-height:0;gap:.8vw;border-radius:6px}
+body.pub .lbr .rk{font-size:calc(var(--k)*.8*var(--s,1));width:1.5em}
+body.pub .lbr .sc{font-size:calc(var(--k)*.9*var(--s,1));width:2.2em}
+body.pub .lbr .st{font-size:calc(var(--k)*.7*var(--s,1));padding:2px 6px;width:auto}
 </style>
 </head>
 <body>
@@ -161,7 +179,7 @@ function flap(text,el,anim,delay=0){el.innerHTML="";let n=0;
 function paint(h,anim){app.innerHTML=h;app.querySelectorAll("[data-f]").forEach((el,i)=>flap(el.dataset.f,el,anim,i*140))}
 const err=m=>{for(const id of["err","err2"]){const e=$(id);if(e)e.textContent=m}};
 const optsHtml=(q,cls)=>q.o.map((o,k)=>`<button class="opt ${cls(k)}" data-k="${k}" aria-label="${esc(o)}"><span class="k">${L[k]}</span><span class="fl s" data-f="${esc(o)}"></span></button>`).join("");
-const RL={voditelj:"Voditelj",ekipa:"Ekipa",publika:"Publika"},rlb=()=>{const n=RL[role]||"";document.title="Next time"+(n?" · "+n:"");return n?`<span class="rl">${n}</span>`:""};const top=(r,mid)=>`<div class="top"><button class="home" data-r="" aria-label="Početna stranica">NEXT TIME</button>${rlb()}${mid?`<span class="pcode" aria-label="Kod igre ${mid}">${mid}</span>`:""}<span>${r===RL[role]?"":r}</span></div>`;
+const RL={voditelj:"Voditelj",ekipa:"Ekipa",publika:"Publika"},rlb=()=>{const n=RL[role]||"";document.title="Next time"+(n?" · "+n:"");return n?`<span class="rl">${n}</span>`:""};const top=(r,mid,pre)=>`<div class="top"><button class="home" data-r="" aria-label="Početna stranica">NEXT TIME</button>${rlb()}${mid?`<span class="jg">${pre||""}<span class="pcode" aria-label="Kod igre ${mid}">${mid}</span></span>`:""}<span>${r===RL[role]?"":r}</span></div>`;
 
 const bankGet=()=>{try{const b=JSON.parse(LS("nt-bank")||"null");return b&&Array.isArray(b.Q)&&b.Q.length&&b.Q.length===b.K.length?b:null}catch(e){return null}};
 const sCell=(l,c,f,hint)=>`<div class="sx" title="${hint||""}"><label${f?` for="${f}"`:""}>${l}</label><div class="sc2">${c}</div></div>`;const sRow=(l,c,f,hint)=>`<div class="sr"><div class="sl"><label${f?` for="${f}"`:""}>${l}</label>${hint?`<small>${hint}</small>`:""}</div><div class="sc2">${c}</div></div>`;
@@ -228,13 +246,15 @@ async function teamClick(e){const b=e.target.closest("button");if(!b)return;
 /* ---- publika ---- */
 function pub(){if(!code)return;
  if(closedRoom){paint(top("Publika",esc(code))+'<h2>Čekamo novu igru</h2><p class="sub">Voditelj priprema novu sobu. Ovaj ekran će se sam prebaciti.</p>',false);return}const key=st.ph+st.qi,anim=key!==lastKey;lastKey=key;const q=qs[Math.min(QX(st.qi),qs.length-1)];
- let h=top({lobby:"Standby",live:`Pitanje ${st.qi+1} od ${NQ()}`,revealed:`Rezultat pitanja ${st.qi+1}`,end:"Kraj kviza"}[st.ph],esc(code));
- if(st.ph==="lobby")h+=`<div class="fl" data-f="Pridruži se"></div><div class="chips">${teams.map(t=>`<div class="chip"><div class="fl m" data-f="${esc(t.name)}"></div></div>`).join("")}</div>`;
+ let h=top({lobby:"Standby",live:`Pitanje ${st.qi+1} od ${NQ()}`,revealed:`Rezultat pitanja ${st.qi+1}`,end:"Kraj kviza"}[st.ph],esc(code),st.ph==="lobby"?'<span class="fl jn" data-f="Pridruži se"></span>':"");
+ if(st.ph==="lobby")h+=`<div class="chips">${teams.map(t=>`<div class="chip"><div class="fl m" data-f="${esc(t.name)}"></div></div>`).join("")}</div>`;
  else if(st.ph==="live"&&q)h+=`<div class="fl" data-f="${esc(q.t)}"></div><div class="opts">${optsHtml(q,()=>"")}</div><div class="cnt"><span>Odgovorilo ${teams.filter(t=>t.a[st.qi]!==undefined).length} od ${teams.length}</span><span id="sec"></span></div><div class="bar"><i id="bar"></i></div>`;
  else{const list=[...teams].sort((a,b)=>pts(b)-pts(a));
   if(st.ph==="end")h+=`<div class="fl x" data-f="Rang lista"></div>`;
   else if(q)h+=`<div class="note">Tačan odgovor</div><div class="fl m ans-ok" data-f="${L[res()[st.qi]]} ${esc(q.o[res()[st.qi]]||"")}"></div>`;
-  h+=list.map((t,i)=>{const g=t.a[st.qi]===res()[st.qi];return `<div class="row"><span class="nm"><span class="fl m" data-f="${st.ph==="end"?(i+1)+". ":""}${esc(t.name)}"></span></span>${st.ph==="revealed"?`<span class="st ${g?"g":"r"}">${g?"✓":"✗"}</span>`:""}<span class="sc">${pts(t)}</span></div>`}).join("");if(st.ph==="revealed"&&st.auto&&st.nx&&st.sg!=="intro")h+=`<div class="cnt"><span>${st.qi>=NQ()-1?"Kraj kviza za":"Novo pitanje za"}</span><span id="nxs"></span></div>`}
+  const mk=(t,i,c)=>{const g=t.a[st.qi]===res()[st.qi];return `<div class="row"><span class="rk">${i+1}</span><span class="nm"><span class="fl ${c}" data-f="${esc(t.name)}"></span></span>${st.ph==="revealed"?`<span class="st ${g?"g":"r"}">${g?"✓":"✗"}</span>`:""}<span class="sc">${pts(t)}</span></div>`};
+  const t3=list.slice(0,3),rest=list.slice(3);
+  h+=`<div class="lb${rest.length?"":" one"}"><div class="lbl">${t3.map((t,i)=>mk(t,i,"l")).join("")}</div>${rest.length?`<div class="lbr" style="--s:${Math.max(.45,Math.min(.85,9/rest.length)).toFixed(2)}">${rest.map((t,i)=>mk(t,i+3,"d")).join("")}</div>`:""}</div>`;if(st.ph==="revealed"&&st.auto&&st.nx&&st.sg!=="intro")h+=`<div class="cnt"><span>${st.qi>=NQ()-1?"Kraj kviza za":"Novo pitanje za"}</span><span id="nxs"></span></div>`}
  paint(h,anim)}
 
 /* ---- voditelj ---- */
