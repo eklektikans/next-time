@@ -448,7 +448,7 @@ app.addEventListener("input",e=>{const t=e.target;if(ed&&t.dataset&&t.dataset.ei
 app.addEventListener("change",e=>{if(e.target.id==="nqv"){const n=Math.min(qs.length,hostNq||qs.length);hostNq=n>=qs.length?0:n;LS("nt-nq",String(hostNq));e.target.value=n}});
 app.addEventListener("toggle",e=>{if(e.target.id==="ql")listOpen=e.target.open},true);
 role=(location.hash||"").slice(1);
-if(!["ekipa","publika","voditelj"].includes(role)){document.body.className="ph";paint(top("")+`<h2>Odaberi ekran</h2><div style="display:flex;flex-direction:column;gap:12px;margin-top:12px"><button class="p" data-r="ekipa">Ekipa (mobitel)</button><button class="p" data-r="publika">Publika (TV)</button><button class="p" data-r="voditelj">Voditelj</button></div>`,false)}
+if(!["ekipa","publika","voditelj"].includes(role)){document.body.className="ph";paint(top("")+`<h2>Odaberi ekran</h2><div style="display:flex;flex-direction:column;gap:12px;margin-top:12px"><button class="p" data-r="ekipa">Ekipa</button><button class="p" data-r="publika">Publika (TV)</button><button class="p" data-r="voditelj">Voditelj</button></div>`,false)}
 else{document.body.className=role==="publika"?"pub":role==="voditelj"?"ph hst":"ph tm";paint('<p class="sub">Povezivanje…</p>',false);
  onAuthStateChanged(auth,u=>{uid=u?u.uid:null;anon=!u||u.isAnonymous;lastSig="";
   if(!u&&role!=="voditelj"){signInAnonymously(auth).catch(()=>paint('<p class="sub">Povezivanje nije uspjelo. Provjeri vezu.</p>',false));return}
