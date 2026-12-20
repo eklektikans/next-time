@@ -228,7 +228,7 @@ body.hst #app{max-width:none;padding:12px;gap:0;min-height:100vh}
 .x-hs{flex:1;display:grid;grid-template-columns:clamp(250px,23vw,340px) minmax(0,1fr);border-radius:16px;overflow:hidden;min-height:calc(100vh - 24px)}
 .x-sd{background:#0b1530;color:#f3efe3;padding:18px 16px;display:flex;flex-direction:column;gap:14px;border-right:1px solid #1d2c55;min-width:0}
 .x-lg{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.x-sd .onl{align-self:flex-start;background:#16254a;color:#c9d4ec}
+.x-sd .onl{align-self:flex-start;background:#16254a;color:#c9d4ec}.x-sd .x-lg{gap:.6em;flex-wrap:nowrap;justify-content:center;width:100%;font-size:clamp(10px,.92vw,14px)}.x-sd .x-lg>.home,.x-sd .x-lg>.rl,.x-sd .x-lg>.onl{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.45em;height:2.7em;min-height:0;margin:0;padding:0 1em;border-radius:999px;font:700 1em/1 "Manrope",var(--ui);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;flex:0 0 auto}.x-sd .x-lg>.home{background:#f5b800;color:#0b1530;border:0}.x-sd .x-lg>.rl{background:transparent;color:#f3efe3;border:1.5px solid #f3efe3;box-shadow:none}.x-sd .x-lg>.onl{background:#16254a;color:#c9d4ec;border:1.5px solid #16254a;align-self:auto}.x-sd .x-lg .onl i{width:.65em;height:.65em}
 .x-kd{border:2px dashed #ff9f43;border-radius:14px;padding:12px;text-align:center}
 .x-kd small{display:block;font:700 calc(var(--u)*.7) "Manrope",var(--ui);letter-spacing:.22em;color:#9fb0d0;text-transform:uppercase}
 .x-kd b{display:block;font:500 calc(var(--u)*2.6)/1.15 "Fraunces",Georgia,serif;letter-spacing:.14em;color:#fff;margin-right:-.14em}
@@ -247,7 +247,7 @@ body.hst .x-sd .x-sb button:hover{border-color:#ff9f43;color:#fff}
 .x-tt span{margin-left:auto;font:700 calc(var(--u)*.78) "Manrope",var(--ui);color:#e8590c;letter-spacing:.1em;text-transform:uppercase}
 .x-sc{font:700 calc(var(--u)*.72) "Manrope",var(--ui);letter-spacing:.18em;text-transform:uppercase;color:#7a7466;margin-top:4px}
 .x-qb{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.x-n{font:500 calc(var(--u)*2.6)/1 "Fraunces",Georgia,serif;color:#e8590c;padding-right:6px}
+.x-n{font:700 calc(var(--u)*1.5)/1 "Manrope",var(--ui);color:#e8590c;background:#fdebdd;border:1.5px solid #e8590c;border-radius:999px;padding:.35em .9em;min-width:2.4em;text-align:center}
 .x-n small{font:600 calc(var(--u)*.8) "Manrope",var(--ui);color:#7a7466;margin-left:6px}
 body.hst .x-mn button{font:700 calc(var(--u)*.85) "Manrope",var(--ui);min-height:calc(var(--u)*2.5);padding:0 16px;border-radius:10px;background:#fff;color:#14213d;border:1.5px solid #14213d;white-space:nowrap}
 body.hst .x-mn button:hover{background:#ece5d3}
@@ -442,11 +442,11 @@ function host(){const ae=document.activeElement;if(ae&&ae.closest&&ae.closest("#
  const q=qs[Math.min(QX(st.qi),qs.length-1)],last=st.qi>=NQ()-1,live=(st.ph==="live"||st.ph==="revealed")&&q;
  const stTxt={lobby:"Standby",live:"Pitanje je u toku",revealed:"Rezultat je otkriven",end:"Igra je završena"}[st.ph];
  const pre=!code,Q=pre?preQ():qs,lob=st.ph==="lobby",aTxt=pre?"Soba još nije napravljena":st.auto&&st.sg==="proc"?"Obrada odgovora":st.auto&&st.sg==="intro"?"Najava novog pitanja":stTxt,
- ttl=pre?"Nova igra":{lobby:"Priprema igre",live:"Igra je u toku",revealed:"Rezultat pitanja",end:"Kraj igre"}[st.ph];
+ ttl=pre?"Nova igra":{lobby:"Postavke kviza",live:"Igra je u toku",revealed:"Rezultat pitanja",end:"Kraj igre"}[st.ph];
  const R=(l,c,f,hint,cls)=>`<div class="x-r${cls?" "+cls:""}"${hint?` title="${hint}"`:""}><label${f?` for="${f}"`:""}>${l}</label>${c}</div>`,
   sg=(g,it)=>`<div class="x-sg" data-g="${g}">${it.map(([a,m,l,on])=>`<button data-a="${a}" data-m="${m}" aria-pressed="${on}">${l}</button>`).join("")}</div>`,
   stp=(id,mn,mx,v)=>`<div class="x-stp"><button data-a="step" data-tg="${id}" data-d="-1" aria-label="Smanji">−</button><input id="${id}" type="number" min="${mn}" max="${mx}" value="${v}"><button data-a="step" data-tg="${id}" data-d="1" aria-label="Povećaj">+</button></div>`;
- let h=`<div class="x-hs"><aside class="x-sd"><div class="x-lg"><button class="home" data-r="" aria-label="Početna stranica">Flip Kviz</button>${rlb()}</div><span class="onl ${online?"on":"off"}"><i></i>${online?"Online":"Offline"}</span><div class="x-kd"><small>Kod igre</small><b>${pre?"– – – –":esc(code)}</b></div>`;
+ let h=`<div class="x-hs"><aside class="x-sd"><div class="x-lg"><button class="home" data-r="" aria-label="Početna stranica">Flip Kviz</button>${rlb()}<span class="onl ${online?"on":"off"}"><i></i>${online?"Online":"Offline"}</span></div><div class="x-kd"><small>Kod igre</small><b>${pre?"– – – –":esc(code)}</b></div>`;
  if(!pre)h+=`<div class="x-sb"><button data-a="reset">Vrati ekipe na početak</button><button data-a="newroom">Nova soba (novi kod)</button></div>`;
  h+=`<div class="x-eh"><span>Ekipe i bodovi</span><b>${pre?0:teams.length}</b></div><div class="x-tl">`;
  h+=!pre&&teams.length?teams.map(t=>`<div class="row"><span class="nm">${esc(t.name)}</span><span class="an">${st.ph!=="lobby"&&t.a[st.qi]!==undefined?L[t.a[st.qi]]:"-"}</span><span class="sc">${pts(t)}</span></div>`).join(""):`<div class="x-wt">${pre?"Ekipe se prijavljuju kad napraviš igru.":"Čekam da se ekipe prijave…"}</div>`;
@@ -459,9 +459,9 @@ function host(){const ae=document.activeElement;if(ae&&ae.closest&&ae.closest("#
  if(lob){
   if(ed&&!pre)h+=edHtml();
   else{
-   if(pre)h+=`<div class="x-sc">Pitanja</div><div class="x-qb"><div class="x-n">${Q.length}<small>u igri</small></div><span class="x-hint">Otvaranje, uređivanje i lijepljenje pitanja otključava se čim napraviš igru.</span></div>`;
+   if(pre)h+=`<div class="x-sc">Pitanja</div><div class="x-qb"><div class="x-n">${Q.length}</div><span class="x-hint">Otvaranje, uređivanje i lijepljenje pitanja otključava se čim napraviš igru.</span></div>`;
    else{
-    h+=`<div class="x-sc">Pitanja</div><div class="x-qb"><div class="x-n">${qs.length}<small>u igri</small></div><button class="x-bt dk" data-a="opentxt" title="Otvori kviz iz fajla (.txt)">Otvori .txt</button><input type="file" id="qfile" accept=".txt,.csv,.tsv,text/plain" hidden><button class="x-bt" data-a="edit" title="Uredi pitanja">Uredi</button><button class="x-bt" data-a="addtog" aria-expanded="${showAdd}" title="Dodaj pitanja (zalijepi)">Zalijepi</button><button class="x-bt" data-a="moretog" aria-expanded="${showMore}">${showMore?"Manje ▲":"Više ▼"}</button></div>`;
+    h+=`<div class="x-sc">Pitanja</div><div class="x-qb"><div class="x-n">${qs.length}</div><button class="x-bt dk" data-a="opentxt" title="Otvori kviz iz fajla (.txt)">Otvori .txt</button><input type="file" id="qfile" accept=".txt,.csv,.tsv,text/plain" hidden><button class="x-bt" data-a="edit" title="Uredi pitanja">Uredi</button><button class="x-bt" data-a="addtog" aria-expanded="${showAdd}" title="Dodaj pitanja (zalijepi)">Zalijepi</button><button class="x-bt" data-a="moretog" aria-expanded="${showMore}">${showMore?"Manje ▲":"Više ▼"}</button></div>`;
     if(impNote)h+=`<div class="note">${esc(impNote)}</div>`;
     if(showAdd)h+=`<div class="chip"><div class="note">Zalijepi pitanja (npr. od ChatGPT-a ili Claudea): pitanje, pa odgovori A) B) C) D), pa "Tačan odgovor: B". Radi i tabela iz Excela (pitanje | A | B | C | D | tačno).</div><textarea id="csv" placeholder="1. Glavni grad Francuske?&#10;A) Rim&#10;B) Pariz&#10;C) Madrid&#10;D) Berlin&#10;Tačan odgovor: B" aria-label="Pitanja za dodavanje"></textarea><div class="x-qb" style="margin-top:8px"><button class="x-bt dk" data-a="impadd">Dodaj na postojeća</button><button class="x-bt dk" data-a="imp">Zamijeni sva</button></div></div>`;
     if(showMore)h+=`<div class="x-qb"><button class="x-bt" data-a="exp">Prikaži postojeća kao tabelu</button><button class="x-bt" data-a="defq">Vrati ugrađeni set</button></div>`;
