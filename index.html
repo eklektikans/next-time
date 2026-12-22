@@ -329,7 +329,10 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase
 import {getAuth,signInAnonymously,signInWithEmailAndPassword,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {getDatabase,ref,set,update,onValue,get,remove} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 const app0=initializeApp({apiKey:"AIzaSyAmddTLFPoB3vhm6EIpbEW2KnDSzMSFX_g",authDomain:"next-time-f6fc7.firebaseapp.com",databaseURL:"https://next-time-f6fc7-default-rtdb.europe-west1.firebasedatabase.app",projectId:"next-time-f6fc7",storageBucket:"next-time-f6fc7.firebasestorage.app",messagingSenderId:"663614078913",appId:"1:663614078913:web:6b238efd1dcef53895f940"});
-const auth=getAuth(app0),db=getDatabase(app0);
+/* ekipa ima vlastitu prijavu, odvojenu od voditeljevog računa na istom uređaju */
+const jeEkipa=(()=>{if(location.hash==="#ekipa")return true;try{return sessionStorage.getItem("fk-lock")==="1"}catch(e){return false}})();
+const appR=jeEkipa?initializeApp(app0.options,"ekipa"):app0;
+const auth=getAuth(appR),db=getDatabase(appR);
 const DEF=[
  ["Da li je kikiriki po botaničkoj klasifikaciji mahunarka?",["Ne","Da"],1],["Da li je Branko Ćopić autor romana 'Prohujalo s vihorom'?",["Ne","Da"],0],
  ["Da li se živa (Hg) može naći u prirodi u slobodnom stanju?",["Da","Ne"],1],["Koji je najdublje jezero na svijetu?",["Kaspijsko","Gornje","Bajkalsko"],2],
@@ -420,6 +423,8 @@ async function teamClick(e){const b=e.target.closest("button");if(!b)return;
  if(b.dataset.a==="leave"){leaveRoom(false);return}
  if(b.dataset.a==="join"){const c=$("kc").value.trim().toUpperCase(),n=$("nm").value.trim();if(c.length<4||!n)return err("Upiši kod igre i ime ekipe.");
   try{const s=await get(ref(db,"rooms/"+c+"/host"));if(!s.exists())return err("Igra s tim kodom ne postoji.");
+   const T=(await get(ref(db,`rooms/${c}/teams`))).val()||{},nk=x=>String(x||"").normalize("NFC").replace(/\s+/g," ").trim().toLowerCase();
+   if(Object.entries(T).some(([id,t])=>id!==uid&&nk(t.name)===nk(n)))return err("To ime već koristi druga ekipa. Upiši drugo ime.");
    await set(ref(db,`rooms/${c}/teams/${uid}`),{name:n});attach(c)}catch(x){err("Greška: "+x.message)}return}
  const m=me();if(b.dataset.k===undefined||!m||st.ph!=="live"||now()>=st.end)return;
  const k=+b.dataset.k;if(m.a[st.qi]===k)return;
