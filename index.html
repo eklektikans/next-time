@@ -242,6 +242,9 @@ body.hst .x-sd .row{background:#16254a;color:#f3efe3;min-height:calc(var(--u)*2.
 body.hst .x-sd .x-sb button{background:transparent;border:1px solid #2c3d6b;color:#c9d4ec;font:600 calc(var(--u)*.82) "Manrope",var(--ui);min-height:calc(var(--u)*2.4);padding:0 12px;text-align:left;white-space:nowrap}
 body.hst .x-sd .x-sb button:hover{border-color:#ff9f43;color:#fff}
 .x-mn{background:#f6f2e9;color:#14213d;padding:20px 24px 14px;display:flex;flex-direction:column;gap:12px;min-width:0;color-scheme:light}
+.x-an{display:flex;flex-direction:column;gap:6px;background:#16254a;border-radius:12px;padding:14px;font:600 15px/1.4 "Manrope",sans-serif;overflow-wrap:anywhere}
+.x-an small{color:#9fb0d0;font-size:12px;text-transform:uppercase;letter-spacing:.1em}.x-big{font-size:36px;color:#ff9f43}.x-ok{color:#5ee08a}
+.x-tl{overflow:auto}
 .x-rz{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:auto}
 .x-rr{flex:0 0 auto;min-height:54px;display:grid;grid-template-columns:90px minmax(0,1fr) 130px 160px 130px 100px;align-items:center;gap:12px;padding:0 20px;border-radius:14px;background:#fff;font:600 clamp(15px,1.4vw,24px) "Manrope",sans-serif;}
 .x-rr>*{text-align:center}.x-rr>:nth-child(2){text-align:left}.x-rn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -458,8 +461,12 @@ function host(){const ae=document.activeElement;if(ae&&ae.closest&&ae.closest("#
   stp=(id,mn,mx,v)=>`<div class="x-stp"><button data-a="step" data-tg="${id}" data-d="-1" aria-label="Smanji">−</button><input id="${id}" type="number" min="${mn}" max="${mx}" value="${v}"><button data-a="step" data-tg="${id}" data-d="1" aria-label="Povećaj">+</button></div>`;
  let h=`<div class="x-hs"><aside class="x-sd"><div class="x-lg"><button class="home" data-r="" aria-label="Početna stranica">Flip Kviz</button>${rlb()}<span class="onl ${online?"on":"off"}"><i></i>${online?"Online":"Offline"}</span></div><div class="x-kd"><small>Kod igre</small><b>${pre?"– – – –":esc(code)}</b></div>`;
  if(!pre)h+=`<div class="x-sb"><button data-a="reset">Vrati ekipe na početak</button><button data-a="newroom">Nova soba (novi kod)</button></div>`;
+ const an=!pre&&st.ph==="end"&&teams.length&&NQ();
+ if(an){const R=res(),S=Array.from({length:NQ()},(_,i)=>({i,q:qs[QX(i)],n:teams.filter(t=>t.a[i]===R[i]).length})),min=Math.min(...S.map(x=>x.n)),H=S.filter(x=>x.n===min),x=H[0],avg=Math.round(S.reduce((z,y)=>z+y.n,0)/(NQ()*teams.length)*100);
+  h+=`<div class="x-eh"><span>Analiza kviza</span></div><div class="x-tl"><div class="x-an"><small>Prosječna uspješnost</small><b class="x-big">${avg}%</b></div>`+(min===teams.length?'<div class="x-an"><b>Sve ekipe su tačno odgovorile na sva pitanja.</b></div>':x.q?`<div class="x-an"><small>Najteže pitanje (${x.i+1}.)</small><b>${esc(x.q.t)}</b><span>Tačno odgovorilo: ${x.n} od ${teams.length}</span></div><div class="x-an"><small>Tačan odgovor</small><b class="x-ok">${L[R[x.i]]}. ${esc(x.q.o[R[x.i]])}</b></div>${H.length>1?`<span class="x-an">Pitanja s istim rezultatom: ${H.map(y=>y.i+1).join(", ")}</span>`:""}`:"")}
+ else{
  h+=`<div class="x-eh"><span>Ekipe i bodovi</span><b>${pre?0:teams.length}</b></div><div class="x-tl">`;
- h+=!pre&&teams.length?teams.map(t=>`<div class="row"><span class="nm">${esc(t.name)}</span><span class="an">${st.ph!=="lobby"&&t.a[st.qi]!==undefined?L[t.a[st.qi]]:"-"}</span><span class="sc">${pts(t)}</span></div>`).join(""):`<div class="x-wt">${pre?"Ekipe se prijavljuju kad napraviš igru.":"Čekam da se ekipe prijave…"}</div>`;
+ h+=!pre&&teams.length?teams.map(t=>`<div class="row"><span class="nm">${esc(t.name)}</span><span class="an">${st.ph!=="lobby"&&t.a[st.qi]!==undefined?L[t.a[st.qi]]:"-"}</span><span class="sc">${pts(t)}</span></div>`).join(""):`<div class="x-wt">${pre?"Ekipe se prijavljuju kad napraviš igru.":"Čekam da se ekipe prijave…"}</div>`;}
  h+=`</div></aside><main class="x-mn"><div class="x-tt"><h3>${ttl}</h3><span>${aTxt}${st.auto&&!pre?" · Autoplay":""}</span></div>`;
  let ql="";
  if(pre)ql=`<details class="chip" id="ql"${listOpen?" open":""}><summary>Sva pitanja (${Q.length})</summary>${Q.map((x,i)=>`<div class="note" style="padding:4px 0">${i+1}. ${esc(x.t)}</div>`).join("")}</details>`;
@@ -617,7 +624,7 @@ role=(location.hash||"").slice(1);
 const IZLAZ_KOD="2580",SS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}};
 if(role==="ekipa")SS("fk-lock","1");
 else if(SS("fk-lock")==="1"){role="ekipa";history.replaceState(null,"",location.pathname+location.search+"#ekipa")}
-if(!["ekipa","publika","voditelj"].includes(role)){document.body.className="ph";paint(top("")+`<h2>Odaberi ekran</h2><div style="display:flex;flex-direction:column;gap:12px;margin-top:12px"><button class="p" data-r="ekipa" style="background:#17a589;border-color:#17a589;color:#fff">Ekipa</button><button class="p" data-r="publika" style="background:#7d4cdb;border-color:#7d4cdb;color:#fff">Publika (TV)</button><button class="p" data-r="voditelj" style="background:#e8590c;border-color:#e8590c;color:#fff">Voditelj</button></div><p class="sub" style="text-align:center;margin-top:18px">Verzija 5.1 · 22.12.2026.</p>`,false)}
+if(!["ekipa","publika","voditelj"].includes(role)){document.body.className="ph";paint(top("")+`<h2>Odaberi ekran</h2><div style="display:flex;flex-direction:column;gap:12px;margin-top:12px"><button class="p" data-r="ekipa" style="background:#17a589;border-color:#17a589;color:#fff">Ekipa</button><button class="p" data-r="publika" style="background:#7d4cdb;border-color:#7d4cdb;color:#fff">Publika (TV)</button><button class="p" data-r="voditelj" style="background:#e8590c;border-color:#e8590c;color:#fff">Voditelj</button></div><p class="sub" style="text-align:center;margin-top:18px">Verzija 5.2 · 22.12.2026.</p>`,false)}
 else{document.body.className=role==="publika"?"pub":role==="voditelj"?"ph hst":"ph tm";paint('<p class="sub">Povezivanje…</p>',false);
  onAuthStateChanged(auth,u=>{uid=u?u.uid:null;anon=!u||u.isAnonymous;lastSig="";
   if(!u&&role!=="voditelj"){signInAnonymously(auth).catch(()=>paint('<p class="sub">Povezivanje nije uspjelo. Provjeri vezu.</p>',false));return}
