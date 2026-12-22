@@ -242,6 +242,11 @@ body.hst .x-sd .row{background:#16254a;color:#f3efe3;min-height:calc(var(--u)*2.
 body.hst .x-sd .x-sb button{background:transparent;border:1px solid #2c3d6b;color:#c9d4ec;font:600 calc(var(--u)*.82) "Manrope",var(--ui);min-height:calc(var(--u)*2.4);padding:0 12px;text-align:left;white-space:nowrap}
 body.hst .x-sd .x-sb button:hover{border-color:#ff9f43;color:#fff}
 .x-mn{background:#f6f2e9;color:#14213d;padding:20px 24px 14px;display:flex;flex-direction:column;gap:12px;min-width:0;color-scheme:light}
+.x-rz{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.x-rr{flex:1 0 auto;min-height:52px;max-height:130px;display:grid;grid-template-columns:5.5em minmax(0,1fr) 6em 8em 7em 5em;align-items:center;gap:12px;padding:0 20px;border-radius:14px;background:#fff;font:600 clamp(15px,1.4vw,24px) "Manrope",sans-serif;text-align:right}
+.x-rr>:first-child,.x-rr>:nth-child(2){text-align:left}.x-rn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.x-rh{flex:0 0 auto;min-height:0;background:none;color:#5a6783;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.x-r1{background:#f5b800}
 .x-tt{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid #14213d;padding-bottom:10px}
 .x-tt h3{font:500 calc(var(--u)*1.9) "Fraunces",Georgia,serif;margin:0;color:#14213d}
 .x-tt span{margin-left:auto;font:700 calc(var(--u)*.78) "Manrope",var(--ui);color:#e8590c;letter-spacing:.1em;text-transform:uppercase}
@@ -481,6 +486,8 @@ function host(){const ae=document.activeElement;if(ae&&ae.closest&&ae.closest("#
   }
  }else h+=ql;
  if(!pre&&st.auto&&st.nx&&["proc","res","intro"].includes(st.sg))h+=`<div class="chip cnt"><span>${st.sg==="proc"?"Rezultati za":st.sg==="intro"?"Novo pitanje za":last?"Kraj kviza za":"Najava novog pitanja za"}</span><span id="nxs"></span></div>`;
+ if(!pre&&st.ph==="end"){const L2=[...teams].sort(cmp),R=res();let rk=0;
+  h+=L2.length?`<div class="x-rz"><div class="x-rr x-rh"><span>Mjesto</span><span>Ekipa</span><span>Tačnih</span><span>Uspješnost</span><span>Vrijeme</span><span>Bodovi</span></div>${L2.map((t,j)=>{if(!j||cmp(L2[j-1],t))rk=j+1;return `<div class="x-rr${rk===1?" x-r1":""}"><b>${rk}.</b><span class="x-rn">${esc(t.name)}</span><span>${R.reduce((n,c,i)=>n+(t.a[i]===c?1:0),0)} / ${NQ()}</span><span>${pcOf(t)}%</span><span>${tm(t)>0?sfmt(tm(t))+" s":"–"}</span><b>${pts(t)}</b></div>`}).join("")}</div>`:'<div class="x-rz"><p>Nema prijavljenih ekipa.</p></div>'}
  h+=`<div class="err" id="err"></div><div class="x-ft">${lob?'<span class="x-sum" id="sum"></span>':""}${!pre&&(st.ph==="live"||st.ph==="revealed")?`<button class="x-bt" data-a="autot">${st.auto?"Pauziraj autoplay (prebaci na ručno)":"Nastavi autoplay"}</button>`:""}${!pre&&(st.ph==="revealed"||st.ph==="end")&&teams.length?'<button class="x-bt" data-a="dl">Preuzmi rezultate (.csv)</button><button class="x-bt" data-a="dlt">Preuzmi rezultate (.txt)</button>':""}${pre?'<button class="x-go" data-a="room">Napravi igru ▶</button>':`<button class="x-go" data-a="main"${lob&&!teams.length?' disabled title="Čeka se prijava ekipa"':""}>${{lobby:"Pokreni igru ▶",live:st.auto?"Otkrij odmah":"Otkrij rezultat",revealed:last?(st.auto?"Završi odmah":"Završi igru"):(st.auto?"Sljedeće odmah":"Sljedeće pitanje"),end:"Nova igra"}[st.ph]}</button>`}</div></main></div>`;
  const y=scrollY;paint(h,false);scrollTo(0,y)}
 const code4=()=>Array.from({length:4},()=>"ABCDEFGHJKMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*31)]).join("");
