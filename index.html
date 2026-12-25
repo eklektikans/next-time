@@ -343,6 +343,9 @@ body .opt.on{background:#ffe8a3!important;box-shadow:0 0 0 4px #e8590c}
 .opt .ot{display:inline-block}
 .opt .ot::first-letter{text-transform:uppercase}
 body .opt.ok{border:3px solid #15803d!important}
+.x-sd .x-lg>a.pl{text-decoration:none;cursor:pointer}.x-sd .x-lg>a.pl:hover{background:#f3efe3;color:#0b1530}.x-sd .x-lg>a.pl:focus-visible{outline:3px solid #4cc9f0;outline-offset:2px}
+.x-tt .rl{align-self:center;margin:0;color:#14213d;font-size:calc(var(--u)*.85)}
+.x-sd .x-lg{flex-wrap:wrap;justify-content:center;gap:8px}.x-sd .x-lg>.home,.x-sd .x-lg>.rl,.x-sd .x-lg>.onl{padding:0 .75em;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -502,7 +505,7 @@ function host(){const ae=document.activeElement;if(ae&&ae.closest&&ae.closest("#
  const R=(l,c,f,hint,cls)=>`<div class="x-r${cls?" "+cls:""}"${hint?` title="${hint}"`:""}><label${f?` for="${f}"`:""}>${l}</label>${c}</div>`,
   sg=(g,it)=>`<div class="x-sg" data-g="${g}">${it.map(([a,m,l,on])=>`<button data-a="${a}" data-m="${m}" aria-pressed="${on}">${l}</button>`).join("")}</div>`,
   stp=(id,mn,mx,v)=>`<div class="x-stp"><button data-a="step" data-tg="${id}" data-d="-1" aria-label="Smanji">−</button><input id="${id}" type="number" min="${mn}" max="${mx}" value="${v}"><button data-a="step" data-tg="${id}" data-d="1" aria-label="Povećaj">+</button></div>`;
- let h=`<div class="x-hs"><aside class="x-sd"><div class="x-lg"><button class="home" data-r="" aria-label="Početna stranica">Flip Kviz</button>${rlb()}<span class="onl ${online?"on":"off"}"><i></i>${online?"Online":"Offline"}</span></div><div class="x-kd"><small>Kod igre</small><b>${pre?"– – – –":esc(code)}</b></div>`;
+ let h=`<div class="x-hs"><aside class="x-sd"><div class="x-lg"><button class="home" data-r="" aria-label="Početna stranica">Flip Kviz</button><a class="rl pl" href="${pre?"":"?k="+encodeURIComponent(code)}#publika" target="_blank" rel="noopener" title="Otvara se u novoj kartici">Publika ↗</a><span class="onl ${online?"on":"off"}"><i></i>${online?"Online":"Offline"}</span></div><div class="x-kd"><small>Kod igre</small><b>${pre?"– – – –":esc(code)}</b></div>`;
  if(!pre)h+=`<div class="x-sb"><button data-a="newroom">Nova soba (novi kod)</button></div>`;
  const an=!pre&&st.ph==="end"&&teams.length&&NQ();
  if(an){const R=res(),S=Array.from({length:NQ()},(_,i)=>({i,q:qs[QX(i)],n:teams.filter(t=>t.a[i]===R[i]).length})),min=Math.min(...S.map(x=>x.n)),H=S.filter(x=>x.n===min),x=H[0],avg=Math.round(S.reduce((z,y)=>z+y.n,0)/(NQ()*teams.length)*100);
@@ -510,7 +513,7 @@ function host(){const ae=document.activeElement;if(ae&&ae.closest&&ae.closest("#
  else{
  h+=`<div class="x-eh"><span>Ekipe i bodovi</span><b>${pre?0:teams.length}</b></div><div class="x-tl">`;
  h+=!pre&&teams.length?teams.map(t=>`<div class="row"><span class="nm">${esc(t.name)} <b class="grp g${GR[grp(t.id)]}" title="Grupa ${GR[grp(t.id)]}">${GR[grp(t.id)]}</b></span><span class="an">${st.ph!=="lobby"&&t.a[st.qi]!==undefined?L[t.a[st.qi]]:"-"}</span><span class="sc">${pts(t)}</span></div>`).join(""):`<div class="x-wt">${pre?"Ekipe se prijavljuju kad napraviš igru.":"Čekam da se ekipe prijave…"}</div>`;}
- h+=`</div></aside><main class="x-mn"><div class="x-tt"><h3>${ttl}</h3><span>${aTxt}${st.auto&&!pre?" · Autoplay":""}</span></div>`;
+ h+=`</div></aside><main class="x-mn"><div class="x-tt">${rlb()}<h3>${ttl}</h3><span>${aTxt}${st.auto&&!pre?" · Autoplay":""}</span></div>`;
  let ql="";
  if(pre)ql=`<details class="chip" id="ql"${listOpen?" open":""}><summary>Sva pitanja (${Q.length} · ${esc(srcOf(Q))})</summary>${Q.map((x,i)=>`<div class="note" style="padding:4px 0">${i+1}. ${esc(x.t)}</div>`).join("")}</details>`;
  else if(qs.length&&st.ph!=="end"){const n=st.ph==="lobby"?0:st.qi+1,cur=st.ph==="lobby"?-1:QX(st.qi);
@@ -678,7 +681,8 @@ role=(location.hash||"").slice(1);
 const IZLAZ_KOD="1810",SS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}};
 if(role==="ekipa")SS("fk-lock","1");
 else if(SS("fk-lock")==="1"){role="ekipa";history.replaceState(null,"",location.pathname+location.search+"#ekipa")}
-if(!["ekipa","publika","voditelj"].includes(role)){document.body.className="ph";paint(top("")+`<h2>Odaberi ekran</h2><div style="display:flex;flex-direction:column;gap:12px;margin-top:12px"><button class="p" data-r="ekipa" style="background:var(--ink);border-color:var(--ink);color:#0e1c3a">Ekipa</button><button class="p" data-r="publika" style="background:var(--y);border-color:var(--y);color:#0e1c3a">Publika (TV)</button><button class="p" data-r="voditelj" style="background:var(--tile2);border-color:var(--tile2);color:var(--ink)">Voditelj</button></div><p class="sub" style="text-align:center;margin-top:18px">Verzija 6.3.1 · 25.12.2026.</p>`,false)}else{document.body.className=role==="publika"?"pub":role==="voditelj"?"ph hst":"ph tm";paint('<p class="sub">Povezivanje…</p>',false);
+if(!["ekipa","publika","voditelj"].includes(role)){document.body.className="ph";paint(top("")+`<h2>Odaberi ekran</h2><div style="display:flex;flex-direction:column;gap:12px;margin-top:12px"><button class="p" data-r="ekipa" style="background:var(--ink);border-color:var(--ink);color:#0e1c3a">Ekipa</button><button class="p" data-r="publika" style="background:var(--y);border-color:var(--y);color:#0e1c3a">Publika (TV)</button><button class="p" data-r="voditelj" style="background:var(--tile2);border-color:var(--tile2);color:var(--ink)">Voditelj</button></div><p class="sub" style="text-align:center;margin-top:18px">Verzija 6.3 · 25.12.2026.</p>`,false)}
+else{document.body.className=role==="publika"?"pub":role==="voditelj"?"ph hst":"ph tm";paint('<p class="sub">Povezivanje…</p>',false);
  onAuthStateChanged(auth,u=>{uid=u?u.uid:null;anon=!u||u.isAnonymous;lastSig="";
   if(!u&&role!=="voditelj"){signInAnonymously(auth).catch(()=>paint('<p class="sub">Povezivanje nije uspjelo. Provjeri vezu.</p>',false));return}
   if(!u&&role==="voditelj"){boot();return}boot()});
