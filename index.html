@@ -242,6 +242,7 @@ body.hst .x-sd .row{background:#16254a;color:#f3efe3;min-height:calc(var(--u)*2.
 .grp.gB{background:#4fd1ff}
 .grp.gC{background:#7be495}
 .grp.gD{background:#ffe14d}
+body.pub .note.ans-lbl{font-size:clamp(24px,2.8vw,44px);font-weight:800;line-height:1.2;color:var(--ink)}
 .x-wt{border:1.5px dashed #2c3d6b;border-radius:10px;padding:14px;text-align:center;color:#9fb0d0;font-size:calc(var(--u)*.85)}
 .x-sb{display:grid;gap:8px}
 body.hst .x-sd .x-sb button{background:transparent;border:1px solid #2c3d6b;color:#c9d4ec;font:600 calc(var(--u)*.82) "Manrope",var(--ui);min-height:calc(var(--u)*2.4);padding:0 12px;text-align:left;white-space:nowrap}
@@ -477,7 +478,7 @@ function pub(){if(!code)return;
  else if(st.ph==="live"&&q)h+=`<div class="fl" data-f="${esc(q.t)}"></div>${st.so?`<div class="opts">${optsHtml(q,()=>"")}</div>`:""}<div class="cnt"><span>Odgovorilo ${teams.filter(t=>t.a[st.qi]!==undefined).length} od ${teams.length}</span><span id="sec"></span></div><div class="bar"><i id="bar"></i></div>`;
  else{const list=[...teams].sort(cmp);
   if(st.ph==="end")h+=`<div class="fl lb-t" data-f="Rang lista"></div>`;
-  else if(q)h+=`<div class="note">Tačan odgovor</div><div class="fl m ans-ok" data-f="${esc(q.o[res()[st.qi]]||"")}"></div>`;
+  else if(q)h+=`<div class="note ans-lbl">Tačan odgovor:</div><div class="fl m ans-ok" data-f="${esc(q.o[res()[st.qi]]||"")}"></div>`;
   const mk=(t,i,c)=>{const g=t.a[st.qi]===res()[st.qi];return `<div class="row"><span class="rk">${i+1}</span><span class="nm"><span class="fl ${c}" data-f="${esc(t.name)}"></span></span>${st.ph==="revealed"?`<span class="st ${g?"g":"r"}">${g?"✓":"✗"}</span>`:""}<span class="sc x2">${pTag(t,st.ph==="end")}</span></div>`};
   const t3=list.slice(0,3),rest=list.slice(3);
   h+=`<div class="lb${rest.length?"":" one"}"><div class="lbl">${t3.map((t,i)=>mk(t,i,"l")).join("")}</div>${rest.length?`<div class="lbr" style="--s:1">${rest.map((t,i)=>mk(t,i+3,"d")).join("")}</div>`:""}</div>`;if(st.ph==="revealed"&&st.auto&&st.nx&&st.sg!=="intro")h+=`<div class="cnt"><span>${st.qi>=NQ()-1?"Kraj kviza za":"Novo pitanje za"}</span><span id="nxs"></span></div>`}
