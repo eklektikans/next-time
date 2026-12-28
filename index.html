@@ -438,6 +438,24 @@ body.tm .top.tm1 .home img{max-height:none!important;height:100%!important;width
 body.tm .top.tm1>.stt{container-type:inline-size}
 body.tm .top.tm1 .tn{font-size:11cqw;line-height:1.05}
 body.tm .top.tm1 .tn.dug{font-size:7.5cqw}
+/* Čekaonica: bodovanje i ocjene */
+body.tm .wait{margin-top:0;min-height:calc(100dvh - 160px);justify-content:center;gap:24px}
+body.tm .wait .wtl{--w:72px}
+.bd{align-self:stretch;background:#161616;border-radius:12px;padding:12px 14px;font:15px/1.4 var(--ui)}
+.bd h3{margin:0 0 6px;font:700 20px var(--flap);color:var(--y)}.bd p{margin:0}.bd p+p{margin-top:6px}
+.bd ul{list-style:none;margin:0;padding:0}.bd li{display:flex;align-items:center;gap:12px;padding:5px 0;border-top:1px solid #2c2c2c}
+.bd li b{width:30px;height:30px;display:grid;place-items:center;border-radius:6px;background:#2a4378;font:700 20px var(--flap)}
+.bd li b.o5{background:var(--y);color:#0e1c3a}.bd li b.o1{background:#333}
+.bd li span{flex:1}.bd li em{font:700 18px var(--flap);font-style:normal}
+/* Ekipa nakon prijave: bez koda igre na dnu */
+body.tm .top:has(.tn) .jg{display:none}body.tm:has(.top .tn){padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+/* Ekran rezultata: bodovanje i ocjene prije početka */
+.pbd{display:flex;gap:2vw;align-items:stretch;margin-top:1vh}
+.pbd .bd{flex:1;text-align:center;background:#152650;border-radius:18px;padding:min(1.6vw,2.8vh) min(2vw,3.6vh);font:500 min(1.7vw,3vh)/1.35 var(--ui)}
+.pbd .bd:first-child{display:flex;flex-direction:column;justify-content:center}
+.pbd .bd h3{font-size:min(2.9vw,5.1vh);margin:0 0 .4em}.pbd .bd p+p{margin-top:.7em}
+.pbd .bd li{gap:1.4vw;padding:min(.3vw,.5vh) 0;border-color:#2a4378}
+.pbd .bd li b{width:1.45em;height:1.45em;font-size:min(2.1vw,3.6vh)}.pbd .bd li em{font-size:min(2vw,3.5vh)}
 </style>
 </head>
 <body>
@@ -572,7 +590,7 @@ function team(){const m=me(),sig=JSON.stringify([st,m,code,qs.length]);if(sig===
  let h=m?top(`<span class="tn${m.name.length>12?" dug":""}">${esc(m.name)}</span>`):""; // na prijavi je samo veliki logo
  if(!m)h+=`<button class="lgb" data-r="" aria-label="Početna stranica"><img class="lg" src="${BIG}" alt="Flip Kviz"></button>`;
  if(!m)h+=`<h2>Prijavi se</h2><input id="kc" maxlength="4" placeholder="Kod igre" value="${esc(code||"")}" autocapitalize="characters" aria-label="Kod igre"><input id="nm" maxlength="24" placeholder="Ime ekipe" aria-label="Ime ekipe"><button class="p" data-a="join">Pokreni</button><div class="err" id="err"></div>`;
- else if(st.ph==="lobby")h+='<div class="wait"><h2>Čekamo početak</h2><div class="wtl" aria-hidden="true"><i></i><i></i><i></i></div><p class="sub">Voditelj će uskoro pokrenuti prvo pitanje.</p></div>';
+ else if(st.ph==="lobby")h+='<div class="wait"><div class="wtl" aria-hidden="true"><i></i><i></i><i></i></div><section class="bd"><h3>Bodovanje – Rang lista</h3><p>Tačan odgovor: <strong>100 bodova</strong></p><p>Kod istog broja bodova bolja je ekipa s <strong>kraćim ukupnim vremenom</strong> na tačnim odgovorima.</p></section><section class="bd"><h3>Ocjene</h3><ul><li><b class="o5">5</b><span>odličan</span><em>85 – 100 %</em></li><li><b class="o4">4</b><span>vrlo dobar</span><em>70 – 84 %</em></li><li><b class="o3">3</b><span>dobar</span><em>55 – 69 %</em></li><li><b class="o2">2</b><span>dovoljan</span><em>40 – 54 %</em></li><li><b class="o1">1</b><span>nedovoljan</span><em>0 – 39 %</em></li></ul></section></div>';
  else if(st.ph==="end"){
   const R=res(),okCnt=R.reduce((s,c,i)=>s+(m.a[i]===c?1:0),0);
   const rk=1+teams.filter(t=>cmp(t,m)<0).length,pc=NQ()?Math.round(okCnt/NQ()*100):0;
@@ -608,7 +626,7 @@ async function teamClick(e){const b=e.target.closest("button");if(!b)return;
 function pub(){if(!code)return;
  if(closedRoom){paint(top("Publika",esc(code))+'<h2>Čekamo novu igru</h2><p class="sub">Voditelj priprema novu sobu. Ovaj ekran će se sam prebaciti.</p>',false);return}const key=st.ph+st.qi,anim=key!==lastKey;lastKey=key;const q=qs[Math.min(QX(st.qi),qs.length-1)];
  let h=top("Publika",esc(code));const br=`<div class="qb num">${st.ph==="end"?"Kraj kviza":`Pitanje ${st.qi+1} od ${NQ()}`}</div>`;
-  if(st.ph==="lobby")h+=`<div class="chips">${teams.map(t=>`<div class="chip"><div class="fl m" data-f="${esc(t.name)}"></div></div>`).join("")}</div>`;
+  if(st.ph==="lobby")h+=`<div class="chips">${teams.map(t=>`<div class="chip"><div class="fl m" data-f="${esc(t.name)}"></div></div>`).join("")}</div><div class="pbd"><section class="bd"><h3>Bodovanje – Rang lista</h3><p>Tačan odgovor: <strong>100 bodova</strong></p><p>Kod istog broja bodova bolja je ekipa s <strong>kraćim ukupnim vremenom</strong> na tačnim odgovorima.</p></section><section class="bd"><h3>Ocjene</h3><ul><li><b class="o5">5</b><span>odličan</span><em>85 – 100 %</em></li><li><b class="o4">4</b><span>vrlo dobar</span><em>70 – 84 %</em></li><li><b class="o3">3</b><span>dobar</span><em>55 – 69 %</em></li><li><b class="o2">2</b><span>dovoljan</span><em>40 – 54 %</em></li><li><b class="o1">1</b><span>nedovoljan</span><em>0 – 39 %</em></li></ul></section></div>`;
   else if(st.ph==="live"&&q)h+=`<div class="iz">${br}</div><div class="fl ${String(q.t).length>90?"s":""} qf" data-f="${esc(q.t)}"></div>${st.so?`<div class="opts">${optsHtml(q,()=>"")}</div>`:""}<div class="cnt"><span>Odgovorilo ${teams.filter(t=>t.a[st.qi]!==undefined).length} od ${teams.length}</span><span id="sec"></span></div><div class="bar"><i id="bar"></i></div>`;
   else{const list=[...teams].sort(cmp),end=st.ph==="end",ans=!end&&q?String(q.o[res()[st.qi]]||""):"";
    h+=`<div class="iz">${br}${ans?`<div class="ta"><div class="fl ${ans.length>32?"d":ans.length>14?"s":""} ans-ok" data-f="${esc(ans)}"></div></div>`:""}</div>`;
@@ -810,7 +828,7 @@ role=(location.hash||"").slice(1);
 const IZLAZ_KOD="1810",SS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}};
 if(role==="ekipa")SS("fk-lock","1");
 else if(SS("fk-lock")==="1"){role="ekipa";history.replaceState(null,"",location.pathname+location.search+"#ekipa")}
-if(!["ekipa","publika","voditelj"].includes(role)){document.body.className="ph";paint(`<img class="lg" src="${BIG}" alt="Flip Kviz" style="width:130px;height:130px;margin:14px auto;align-self:center;flex:none"><h2>Odaberi ekran</h2><div style="display:flex;flex-direction:column;gap:12px;margin-top:12px"><button class="p" data-r="ekipa" style="background:var(--ink);border-color:var(--ink);color:#0e1c3a">Ekipa</button><button class="p" data-r="publika" style="background:var(--y);border-color:var(--y);color:#0e1c3a">Rezultati TV</button><button class="p" data-r="voditelj" style="background:var(--tile2);border-color:var(--tile2);color:var(--ink)">Voditelj</button></div><p class="sub" style="text-align:center;margin-top:18px">Verzija 8.7 · 28.12.2026.</p>`,false)}
+if(!["ekipa","publika","voditelj"].includes(role)){document.body.className="ph";paint(`<img class="lg" src="${BIG}" alt="Flip Kviz" style="width:130px;height:130px;margin:14px auto;align-self:center;flex:none"><h2>Odaberi ekran</h2><div style="display:flex;flex-direction:column;gap:12px;margin-top:12px"><button class="p" data-r="ekipa" style="background:var(--ink);border-color:var(--ink);color:#0e1c3a">Ekipa</button><button class="p" data-r="publika" style="background:var(--y);border-color:var(--y);color:#0e1c3a">Rezultati TV</button><button class="p" data-r="voditelj" style="background:var(--tile2);border-color:var(--tile2);color:var(--ink)">Voditelj</button></div><p class="sub" style="text-align:center;margin-top:18px">Verzija 9.1 · 28.12.2026.</p>`,false)}
 else{if(role==="publika")document.title="Flip Kviz · Rezultati";document.body.className=role==="publika"?"pub":role==="voditelj"?"ph hst":"ph tm";paint('<p class="sub">Povezivanje…</p>',false);
  onAuthStateChanged(auth,u=>{uid=u?u.uid:null;anon=!u||u.isAnonymous;lastSig="";
   if(!u&&role!=="voditelj"){signInAnonymously(auth).catch(()=>paint('<p class="sub">Povezivanje nije uspjelo. Provjeri vezu.</p>',false));return}
