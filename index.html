@@ -830,12 +830,14 @@ app.addEventListener("click",e=>{const r=e.target.closest("[data-r]");if(r){if(r
 app.addEventListener("input",e=>{const t=e.target;if(ed&&t.dataset&&t.dataset.ei!==undefined){const x=ed[+t.dataset.ei],f=t.dataset.ef;if(f==="t")x.t=t.value;else if(f==="k")x.k=+t.value;else x.o[+f[1]]=t.value;return}if(e.target.id==="tqv"){hostTq=clampT(e.target.value);LS("nt-tq",String(hostTq))}if(e.target.id==="nqv"){hostNq=Math.min(QL(),Math.max(0,Math.round(+e.target.value)||0));LS("nt-nq",String(hostNq))}if(e.target.id==="gv"){hostGr=+e.target.value;LS("nt-gr",String(hostGr))}if(e.target.id==="rtv"){hostRt=clampR(e.target.value);LS("nt-rt2",String(hostRt))}});
 app.addEventListener("change",e=>{if(e.target.id==="nqv"){const n=Math.min(QL(),hostNq||QL());hostNq=n>=QL()?0:n;LS("nt-nq",String(hostNq));e.target.value=n}});
 app.addEventListener("toggle",e=>{if(e.target.id==="ql")listOpen=e.target.open},true);
+// za teški reset voditelja: zatvori trenutnu sobu
+window.fkClose=async()=>{if(role!=="voditelj"||!code)return;const c=code;await update(ref(db,"rooms/"+c),{closed:true});await remove(ref(db,"keys/"+c))};
 role=(location.hash||"").slice(1);
 /* zaključavanje ekrana ekipe: izlaz samo uz kod */
 const IZLAZ_KOD="1810",SS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}};
 if(role==="ekipa")SS("fk-lock","1");
 else if(SS("fk-lock")==="1"){role="ekipa";history.replaceState(null,"",location.pathname+location.search+"#ekipa")}
-if(!["ekipa","publika","voditelj"].includes(role)){document.body.className="ph";paint(`<img class="lg" src="${BIG}" alt="Flip Kviz" style="width:130px;height:130px;margin:14px auto;align-self:center;flex:none"><h2>Odaberi ekran</h2><div style="display:flex;flex-direction:column;gap:12px;margin-top:12px"><button class="p" data-r="ekipa" style="background:var(--ink);border-color:var(--ink);color:#0e1c3a">Ekipa</button><button class="p" data-r="publika" style="background:var(--y);border-color:var(--y);color:#0e1c3a">Rezultati TV</button><button class="p" data-r="voditelj" style="background:var(--tile2);border-color:var(--tile2);color:var(--ink)">Voditelj</button></div><p class="sub" style="text-align:center;margin-top:18px">Verzija 9.2 · 29.12.2026.</p>`,false)}
+if(!["ekipa","publika","voditelj"].includes(role)){document.body.className="ph";paint(`<img class="lg" src="${BIG}" alt="Flip Kviz" style="width:130px;height:130px;margin:14px auto;align-self:center;flex:none"><h2>Odaberi ekran</h2><div style="display:flex;flex-direction:column;gap:12px;margin-top:12px"><button class="p" data-r="ekipa" style="background:var(--ink);border-color:var(--ink);color:#0e1c3a">Ekipa</button><button class="p" data-r="publika" style="background:var(--y);border-color:var(--y);color:#0e1c3a">Rezultati TV</button><button class="p" data-r="voditelj" style="background:var(--tile2);border-color:var(--tile2);color:var(--ink)">Voditelj</button></div><p class="sub" style="text-align:center;margin-top:18px">Verzija 9.3 · 29.12.2026.</p>`,false)}
 else{if(role==="publika")document.title="Flip Kviz · Rezultati";document.body.className=role==="publika"?"pub":role==="voditelj"?"ph hst":"ph tm";paint('<p class="sub">Povezivanje…</p>',false);
  onAuthStateChanged(auth,u=>{uid=u?u.uid:null;anon=!u||u.isAnonymous;lastSig="";
   if(!u&&role!=="voditelj"){signInAnonymously(auth).catch(()=>paint('<p class="sub">Povezivanje nije uspjelo. Provjeri vezu.</p>',false));return}
@@ -848,6 +850,47 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-bd]");if(!
  if(b.dataset.bd!=="1"){delete document.body.dataset.bd;return}
  const w=document.querySelector(".wtl"),p=document.querySelector(".bds");if(w&&p)p.style.top=Math.max(0,w.getBoundingClientRect().bottom+8)+"px";document.body.dataset.bd="1"});
 setInterval(()=>{if(!document.querySelector(".bds"))delete document.body.dataset.bd},300);
+</script>
+<style>
+#fkr{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9998;height:38px;width:auto;min-height:0;margin:0;padding:0 14px;border:1px solid #8b93a7;border-radius:19px;background:#111a30;color:#f3efe3;font:700 14px Arial,sans-serif;opacity:.75;cursor:pointer}
+#fkd{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Arial,sans-serif}
+#fkd>div{width:100%;max-width:340px;background:#111a30;color:#f3efe3;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;text-align:center}
+#fkd button,#fkd input{width:100%;box-sizing:border-box;min-height:48px;margin:0;border:0;border-radius:10px;font:700 17px Arial,sans-serif;text-align:center}
+#fkd input{background:#fff;color:#000}#fkd small{font-size:13px;color:#aab4cc}
+</style>
+<script>
+/* Reset radi i kad se glavni dio aplikacije ne učita ili izgubi vezu */
+(function(){
+ var KOD="1810",get=function(){try{return sessionStorage.getItem("fk-lock")==="1"}catch(e){return false}};
+ var h=location.hash.slice(1),role=h==="voditelj"&&!get()?"voditelj":(h==="ekipa"||get())?"ekipa":"";
+ if(!role)return;
+ var b=document.createElement("button");b.id="fkr";b.type="button";b.textContent="⟳ Reset";document.body.appendChild(b);
+ function hard(){
+  try{localStorage.removeItem("nt-code");localStorage.removeItem("nt-prev")}catch(e){}
+  try{sessionStorage.clear()}catch(e){}
+  location.replace(location.pathname+"?r="+Date.now()); // bez koda sobe i uloge: početni ekran
+ }
+ b.onclick=function(){
+  var d=document.createElement("div");d.id="fkd";
+  d.innerHTML='<div><b>Aplikacija ne reaguje?</b>'
+   +'<button type="button" data-x="soft" style="background:#f2b705;color:#000">Osvježi</button><small>Prijava i bodovi ostaju.</small>'
+   +(role==="ekipa"?'<input type="password" inputmode="numeric" placeholder="Kod voditelja" aria-label="Kod voditelja">':'')
+   +'<button type="button" data-x="hard" style="background:#c62828;color:#fff">Teški reset</button><small>'
+   +(role==="ekipa"?'Izlaz na početni ekran.':'Zatvara sobu i vraća na početni ekran. Pitanja ostaju.')
+   +'</small><button type="button" data-x="no" style="background:#2a3654;color:#fff">Odustani</button></div>';
+  document.body.appendChild(d);
+  d.onclick=function(e){
+   var x=e.target.getAttribute("data-x");if(!x)return;
+   if(x==="no")return d.remove();
+   if(x==="soft")return location.reload();
+   if(role==="ekipa"){var i=d.querySelector("input");if(i.value.trim()!==KOD){i.value="";i.placeholder="Pogrešan kod";return}return hard()}
+   if(!confirm("Zatvoriti sobu i resetovati aplikaciju?"))return;
+   e.target.disabled=true;e.target.textContent="Resetujem…";
+   var close=window.fkClose?window.fkClose().catch(function(){}):Promise.resolve();
+   Promise.race([close,new Promise(function(r){setTimeout(r,2500)})]).then(hard); // ne čeka mrtvu vezu
+  };
+ };
+})();
 </script>
 </body>
 </html>
