@@ -63,7 +63,8 @@ body:not(.pub) button.opt{background:#fff;color:#000}body:not(.pub) button.opt .
 .rev-bd{font:700 13px var(--flap);padding:2px 8px;border-radius:4px;flex:none;background:var(--tile2);color:var(--dim)}
 .rev-it.g .rev-bd{background:var(--g);color:var(--ink)}.rev-it.r .rev-bd{background:var(--r);color:var(--ink)}
 .rev-sub{font-size:13px;color:var(--dim);line-height:1.35}.rev-sub b{color:var(--ink);font-weight:600}
-#flash{position:fixed;inset:0;z-index:9;font-size:0;color:transparent;animation:burst 3.5s linear forwards}#flash.big{display:flex;align-items:center;justify-content:center;text-align:center;padding:6vw;font:700 clamp(36px,12vw,90px)/1.1 var(--flap);color:#fff;animation:none;opacity:1}#flash.g{background:var(--g)}#flash.r{background:var(--r)}
+#flash{position:fixed;inset:0;z-index:9;font-size:0;color:transparent;animation:burst 3.5s linear forwards}#flash.big{display:flex;align-items:center;justify-content:center;text-align:center;padding:6vw;font:700 clamp(36px,12vw,90px)/1.1 var(--flap);color:#fff;animation:none;opacity:1}#flash.big{flex-direction:column;gap:3vh}#flash.big b{font-size:1.3em}#flash.big small{font-size:.5em}
+#flash.g{background:var(--g)}#flash.r{background:var(--r)}
 @keyframes burst{0%{clip-path:circle(0 at 50% 55%);opacity:0;animation-timing-function:ease-out}22%{clip-path:circle(150vmax at 50% 55%);opacity:1}65%{clip-path:circle(150vmax at 50% 55%);opacity:1;animation-timing-function:ease-in-out}100%{clip-path:circle(150vmax at 50% 55%);opacity:0}}
 @media (prefers-reduced-motion:reduce){#flash{animation-name:calm}@keyframes calm{0%,65%{opacity:1}100%{opacity:0}}}
 body.hst{font-size:14px}
@@ -612,7 +613,7 @@ function team(){const m=me(),sig=JSON.stringify([st,m,code,qs.length]);if(sig===
  }
  else{const q=qs[QX(st.qi)];if(!q)return;const a=m.a[st.qi],open=st.ph==="live"&&now()<st.end;
   h+=`<div class="tst"><div class="tsr"><span class="tq">Pitanje <b>${st.qi+1}</b> od ${NQ()}</span>${st.ph==="live"?'<span id="sec" aria-label="Preostalo vrijeme"></span>':""}</div>${st.ph==="live"?'<div class="bar"><i id="bar"></i></div>':""}</div><div class="fl" data-f="${esc(q.t)}"></div><div class="opts">${optsHtml(q,k=>a===k?"on":"",grp(m.id))}</div><p class="sub" style="text-align:center">${st.ph==="revealed"?"Rezultat je otkriven. Bodovi: "+pts(m)+(st.auto&&st.nx?" Sljedeće pitanje stiže samo.":""):open?(a!==undefined?"Odgovor je zabilježen. Možeš ga promijeniti dok ne istekne vrijeme.":""):"Vrijeme je isteklo."}</p>`;
-  if(st.ph==="revealed"&&burstQi!==st.qi){burstQi=st.qi;const g=a===res()[st.qi];const f=document.createElement("div");f.id="flash";f.className=g?"g":"r";f.setAttribute("role","status");f.textContent=st.qi<NQ()-1?"Novo pitanje "+(st.qi+2)+" od "+NQ():"Kraj kviza";f.className+=" big";f.dataset.q=st.qi;f.dataset.t0=Date.now();document.body.appendChild(f);if(navigator.vibrate)navigator.vibrate(g?[60]:[160])}}
+  if(st.ph==="revealed"&&burstQi!==st.qi){burstQi=st.qi;const g=a===res()[st.qi];const f=document.createElement("div");f.id="flash";f.className=g?"g":"r";f.setAttribute("role","status");f.innerHTML="<b>"+(g?"Tačno!":"Netačno")+"</b><small>"+(st.qi<NQ()-1?"Slijedi pitanje "+(st.qi+2)+" od "+NQ():"Kraj kviza")+"</small>";f.className+=" big";f.dataset.q=st.qi;f.dataset.t0=Date.now();document.body.appendChild(f);if(navigator.vibrate)navigator.vibrate(g?[60]:[160])}}
  paint(h,anim)}
 async function teamClick(e){const b=e.target.closest("button");if(!b)return;
  if(b.dataset.a==="leave"){leaveRoom(false);return}
