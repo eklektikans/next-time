@@ -41,7 +41,10 @@ body.pub .fl{--cw:calc(var(--k)*1.1);--ch:calc(var(--k)*1.66);--fs:calc(var(--k)
 body.pub .fl.s{--cw:calc(var(--k)*.74);--ch:calc(var(--k)*1.15);--fs:calc(var(--k)*.93)}
 body.pub .fl.m{--cw:calc(var(--k)*.81);--ch:calc(var(--k)*1.25);--fs:calc(var(--k)*1.04)}
 body.pub .fl.lb-t{--cw:calc(var(--k)*.81);--ch:calc(var(--k)*1.25);--fs:calc(var(--k)*1.04);color:var(--r)}
-body.pub .ans-ok .c{background:linear-gradient(#f3efe3 50%,#e2dccb 50%);color:#000}
+body.pub .ans-ok .c{background:linear-gradient(var(--g) 50%,#1b8a4b 50%);color:#fff}
+body.pub .hm{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;width:100%}
+body.pub .hm>div{padding:18px 16px;border-radius:12px;color:#fff;font-weight:700;font-size:clamp(18px,2.2vw,34px);overflow-wrap:anywhere}
+body.pub .hm .g{background:var(--g)}body.pub .hm .r{background:var(--r)}
 body.pub .ans-ok .c::after{background:rgba(0,0,0,.22)}
 .fl.x{--cw:calc(var(--k)*2.6);--ch:calc(var(--k)*3.9);--fs:calc(var(--k)*3.2)}.w{display:inline-flex;gap:2px}
 .c{width:var(--cw);height:var(--ch);font:700 var(--fs)/1 var(--flap);background:linear-gradient(#22396b 50%,#1a2d57 50%);border-radius:3px;position:relative;display:grid;place-items:center}
@@ -638,7 +641,8 @@ function pub(){if(!code)return;
   else if(st.ph==="live"&&q)h+=`<div class="iz">${br}</div><div class="fl ${String(q.t).length>90?"s":""} qf" data-f="${esc(q.t)}"></div>${st.so?`<div class="opts">${optsHtml(q,()=>"")}</div>`:""}<div class="cnt"><span>Odgovorilo ${teams.filter(t=>t.a[st.qi]!==undefined).length} od ${teams.length}</span><span id="sec"></span></div><div class="bar"><i id="bar"></i></div>`;
   else{const list=[...teams].sort(cmp),end=st.ph==="end",ans=!end&&q?String(q.o[res()[st.qi]]||""):"";
    h+=`<div class="iz">${br}${ans?`<div class="ta"><div class="fl ${ans.length>32?"d":ans.length>14?"s":""} ans-ok" data-f="${esc(ans)}"></div></div>`:""}</div>`;
-   h+=`<div class="pt${end?" end":""}"><div class="pr ph"><span>Mj.</span><span>Ekipa</span>${end?"<span>Bodovi</span><span>Procenat</span>":"<span>Odgovor</span><span>Bodovi</span>"}<span>Vrijeme</span></div>${list.map((t,i)=>{const g=t.a[st.qi]===res()[st.qi],ms=tm(t),p=`<span class="pv">${pts(t)}</span>`;return `<div class="pr${i<3?" top3":""}"><b>${i+1}</b><div class="fl ${String(t.name).length>14?"d":"s"}" data-f="${esc(t.name)}"></div>${end?`${p}<span>${pcOf(t)}%</span>`:`<span><span class="st ${g?"g":"r"}">${g?"✓":"✗"}</span></span>${p}`}<span>${ms>0?mmss(ms):"–"}</span></div>`}).join("")}</div>`;
+   if(!end){const a=res()[st.qi];h+=`<div class="hm">${[...teams].sort((x,y)=>(x.j||0)-(y.j||0)||String(x.name).localeCompare(String(y.name))).map(t=>{const g=t.a[st.qi]===a;return `<div class="${g?"g":"r"}">${g?"✓":"✗"} ${esc(t.name)}</div>`}).join("")}</div>`}
+   else h+=`<div class="pt${end?" end":""}"><div class="pr ph"><span>Mj.</span><span>Ekipa</span>${end?"<span>Bodovi</span><span>Procenat</span>":"<span>Odgovor</span><span>Bodovi</span>"}<span>Vrijeme</span></div>${list.map((t,i)=>{const g=t.a[st.qi]===res()[st.qi],ms=tm(t),p=`<span class="pv">${pts(t)}</span>`;return `<div class="pr${i<3?" top3":""}"><b>${i+1}</b><div class="fl ${String(t.name).length>14?"d":"s"}" data-f="${esc(t.name)}"></div>${end?`${p}<span>${pcOf(t)}%</span>`:`<span><span class="st ${g?"g":"r"}">${g?"✓":"✗"}</span></span>${p}`}<span>${ms>0?mmss(ms):"–"}</span></div>`}).join("")}</div>`;
    if(st.ph==="revealed"&&st.auto&&st.nx&&st.sg!=="intro")h+=`<div class="cnt"><span>${st.qi>=NQ()-1?"Kraj kviza za":"Novo pitanje za"}</span><span id="nxs"></span></div>`}
  paint(h,anim)}
 
@@ -838,7 +842,7 @@ role=(location.hash||"").slice(1);
 const IZLAZ_KOD="1810",SS=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}};
 if(role==="ekipa")SS("fk-lock","1");
 else if(SS("fk-lock")==="1"){role="ekipa";history.replaceState(null,"",location.pathname+location.search+"#ekipa")}
-if(!["ekipa","publika","voditelj"].includes(role)){document.body.className="ph";paint(`<img class="lg" src="${BIG}" alt="Flip Kviz" style="width:130px;height:130px;margin:14px auto;align-self:center;flex:none"><h2>Odaberi ekran</h2><div style="display:flex;flex-direction:column;gap:12px;margin-top:12px"><button class="p" data-r="ekipa" style="background:var(--ink);border-color:var(--ink);color:#0e1c3a">Ekipa</button><button class="p" data-r="publika" style="background:var(--y);border-color:var(--y);color:#0e1c3a">Rezultati TV</button><button class="p" data-r="voditelj" style="background:var(--tile2);border-color:var(--tile2);color:var(--ink)">Voditelj</button></div><p class="sub" style="text-align:center;margin-top:18px">Verzija 9.4 · 29.12.2026.</p>`,false)}
+if(!["ekipa","publika","voditelj"].includes(role)){document.body.className="ph";paint(`<img class="lg" src="${BIG}" alt="Flip Kviz" style="width:130px;height:130px;margin:14px auto;align-self:center;flex:none"><h2>Odaberi ekran</h2><div style="display:flex;flex-direction:column;gap:12px;margin-top:12px"><button class="p" data-r="ekipa" style="background:var(--ink);border-color:var(--ink);color:#0e1c3a">Ekipa</button><button class="p" data-r="publika" style="background:var(--y);border-color:var(--y);color:#0e1c3a">Rezultati TV</button><button class="p" data-r="voditelj" style="background:var(--tile2);border-color:var(--tile2);color:var(--ink)">Voditelj</button></div><p class="sub" style="text-align:center;margin-top:18px">Verzija 9.5 · 30.12.2026.</p>`,false)}
 else{if(role==="publika")document.title="Flip Kviz · Rezultati";document.body.className=role==="publika"?"pub":role==="voditelj"?"ph hst":"ph tm";paint('<p class="sub">Povezivanje…</p>',false);
  onAuthStateChanged(auth,u=>{uid=u?u.uid:null;anon=!u||u.isAnonymous;lastSig="";
   if(!u&&role!=="voditelj"){signInAnonymously(auth).catch(()=>paint('<p class="sub">Povezivanje nije uspjelo. Provjeri vezu.</p>',false));return}
