@@ -468,6 +468,9 @@ body.tm .wait{min-height:0;justify-content:flex-start;margin-top:4px;gap:12px}
 body[data-bd] .bds{transform:none;visibility:visible;transition:transform .35s ease}
 .bds .bd{flex:none}
 body.tm .bds .bdx{position:sticky;bottom:0;flex:none;margin-top:auto;min-height:46px;border:0;border-radius:12px;background:var(--y);color:#0e1c3a;font:700 20px var(--flap)}
+/* Rezultati: pitanje 20 % veće */
+body.pub .fl.qf{--cw:calc(var(--k)*1.32);--ch:calc(var(--k)*1.99);--fs:calc(var(--k)*1.66)}
+body.pub .fl.qf.s{--cw:calc(var(--k)*.89);--ch:calc(var(--k)*1.38);--fs:calc(var(--k)*1.12)}
 </style>
 </head>
 <body>
@@ -542,9 +545,9 @@ function turn(c,from,to){const half=(ch,top)=>{const e=document.createElement("s
  x.animate([{transform:"rotateX(0deg)"},{transform:"rotateX(-90deg)"}],{duration:150,easing:"ease-in",fill:"forwards"});
  y.animate([{transform:"rotateX(90deg)"},{transform:"rotateX(0deg)"}],{duration:150,delay:150,easing:"ease-out",fill:"both"});
  setTimeout(()=>{c.textContent=to},310)}
-function flap(text,el,anim,delay=0){el.innerHTML="";let n=0,end=0;
+function flap(text,el,anim,delay=0){el.innerHTML="";let n=0,end=0,row=-1,top=null;const byRow=el.matches(".qf,.rq");
  String(text).toUpperCase().split(/\s+/).filter(Boolean).forEach((w,wi)=>{const wd=document.createElement("span");wd.className="w";el.appendChild(wd);// ekipe: 2 preklopa, publika: 3; sva slova jedne riječi preklapaju se zajedno
-  const turns=anim&&!calm?({ekipa:2,publika:2}[role]||0):0,word=turns>0,d=delay+wi*280;if(word)end=Math.max(end,d+turns*320);
+  const turns=anim&&!calm?({ekipa:2,publika:2}[role]||0):0,word=turns>0;let d=delay+wi*280;if(byRow){[...w].forEach(()=>{const b=document.createElement("span");b.className="c";b.textContent="\u00a0";wd.appendChild(b)});if(wd.offsetTop!==top){top=wd.offsetTop;row++}d=delay+row*400;wd.textContent=""}if(word)end=Math.max(end,d+turns*320);
   [...w].forEach(ch=>{const c=document.createElement("span");c.className="c";c.textContent=(anim&&!calm)?" ":ch;wd.appendChild(c);
    if(word){let v=" ";for(let j=0;j<turns;j++)setTimeout(()=>{const n=j===turns-1?ch:CH[Math.floor(Math.random()*CH.length)];turn(c,v,n);v=n},d+j*320)}
    if(anim&&!calm&&!word){const s=4+Math.floor(Math.random()*5);end=Math.max(end,delay+n*45+s*120+200);for(let j=0;j<=s;j++)setTimeout(()=>{c.textContent=j===s?ch:CH[Math.floor(Math.random()*CH.length)];c.animate([{transform:"rotateX(-80deg)"},{transform:"none"}],{duration:200})},delay+n*45+j*120)}n++})});return end}
@@ -616,7 +619,7 @@ function team(){const m=me(),sig=JSON.stringify([st,m,code,qs.length]);if(sig===
   }).join("")}</div>`;
  }
  else{const q=qs[QX(st.qi)];if(!q)return;const a=m.a[st.qi],open=st.ph==="live"&&now()<st.end;
-  h+=`<div class="tst"><div class="tsr"><span class="tq">Pitanje <b>${st.qi+1}</b> od ${NQ()}</span>${st.ph==="live"?'<span id="sec" aria-label="Preostalo vrijeme"></span>':""}</div>${st.ph==="live"?'<div class="bar"><i id="bar"></i></div>':""}</div><div class="fl" data-f="${esc(q.t)}"></div><div class="opts">${optsHtml(q,k=>a===k?"on":"",grp(m.id))}</div><p class="sub" style="text-align:center">${st.ph==="revealed"?"Rezultat je otkriven. Bodovi: "+pts(m)+(st.auto&&st.nx?" Sljedeće pitanje stiže samo.":""):open?(a!==undefined?"Odgovor je zabilježen. Možeš ga promijeniti dok ne istekne vrijeme.":""):"Vrijeme je isteklo."}</p>`;
+  h+=`<div class="tst"><div class="tsr"><span class="tq">Pitanje <b>${st.qi+1}</b> od ${NQ()}</span>${st.ph==="live"?'<span id="sec" aria-label="Preostalo vrijeme"></span>':""}</div>${st.ph==="live"?'<div class="bar"><i id="bar"></i></div>':""}</div><div class="fl rq" data-f="${esc(q.t)}"></div><div class="opts">${optsHtml(q,k=>a===k?"on":"",grp(m.id))}</div><p class="sub" style="text-align:center">${st.ph==="revealed"?"Rezultat je otkriven. Bodovi: "+pts(m)+(st.auto&&st.nx?" Sljedeće pitanje stiže samo.":""):open?(a!==undefined?"Odgovor je zabilježen. Možeš ga promijeniti dok ne istekne vrijeme.":""):"Vrijeme je isteklo."}</p>`;
   if(st.ph==="revealed"&&burstQi!==st.qi){burstQi=st.qi;const g=a===res()[st.qi];const f=document.createElement("div");f.id="flash";f.className=g?"g":"r";f.setAttribute("role","status");f.innerHTML="<b>"+(g?"Tačno!":"Netačno")+"</b><small>"+(st.qi<NQ()-1?"Slijedi pitanje "+(st.qi+2)+" od "+NQ():"Kraj kviza")+"</small>";f.className+=" big";f.dataset.q=st.qi;f.dataset.t0=Date.now();document.body.appendChild(f);if(navigator.vibrate)navigator.vibrate(g?[60]:[160])}}
  paint(h,anim)}
 async function teamClick(e){const b=e.target.closest("button");if(!b)return;
